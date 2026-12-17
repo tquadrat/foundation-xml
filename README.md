@@ -14,4 +14,4 @@ It provides also some helpers for the parsing of XML files.
     </dependency>
     ```
 ---  
-Last updated: 2026-12-15T09:12:56.395176775+01:00[Europe/Berlin]
+Last updated: 2026-12-17T10:26:28.760978991+01:00[Europe/Berlin]
