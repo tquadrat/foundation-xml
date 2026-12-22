@@ -10,8 +10,8 @@ It provides also some helpers for the parsing of XML files.
     <dependency>
       <groupId>org.tquadrat.library</groupId>
       <artifactId>org.tquadrat.foundation.xml</artifactId>
-      <version>0.25.16</version>
+      <version>0.25.17</version>
     </dependency>
     ```
 ---  
-Last updated: 2026-12-17T10:26:28.760978991+01:00[Europe/Berlin]
+Last updated: 2026-12-22T01:45:09.137818195+01:00[Europe/Berlin]
