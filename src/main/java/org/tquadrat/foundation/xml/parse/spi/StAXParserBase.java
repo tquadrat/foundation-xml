@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2025 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -35,6 +35,7 @@ import java.util.Optional;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.annotation.MountPoint;
 import org.tquadrat.foundation.xml.parse.LocationLocator;
 import org.tquadrat.foundation.xml.parse.XMLParseEventHandler;
 import org.xml.sax.SAXException;
@@ -54,7 +55,7 @@ import org.xml.sax.SAXParseException;
  *
  *  @param  <T> The type of the target data structure.
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: StAXParserBase.java 1258 2026-06-04 18:33:06Z tquadrat $
  *  @since 0.0.5
  *
@@ -69,31 +70,35 @@ public abstract class StAXParserBase<T>
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The message for missing handlers: {@value}.
+     *  <p>{@summary The message for missing handlers: {@value}.}</p>
      */
-    public static final String MSG_NoHandler = "No handler was registered for element '%s'";
+    public static final String MSG_NoHandler = """
+        No handler was registered for element "%s"\
+        """;
 
     /**
-     *  The message for an unexpected tag: {@value}.
+     *  <p>{@summary The message for an unexpected tag: {@value}.}</p>
      */
-    public static final String MSG_UnexpectedTag = "The element tag '%s' is unexpected here";
+    public static final String MSG_UnexpectedTag = """
+        The element tag "%s" is unexpected here\
+        """;
 
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The document element tag.
+     *  <p>{@summary The document element tag.}</p>
      */
     @SuppressWarnings( "OptionalUsedAsFieldOrParameterType" )
     private Optional<String> m_DocumentTag = Optional.empty();
 
     /**
-     *  The event handlers.
+     *  <p>{@summary The event handlers.}</p>
      */
     private final Map<String,XMLParseEventHandler<?>> m_Handlers = new HashMap<>();
 
     /**
-     *  The target data structure.
+     *  <p>{@summary The target data structure.}</p>
      */
     private T m_Target;
 
@@ -101,7 +106,7 @@ public abstract class StAXParserBase<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code StAXParserBase} instance.
+     *  <p>{@summary {@constructor}}</p>
      */
     protected StAXParserBase()
     {
@@ -109,7 +114,7 @@ public abstract class StAXParserBase<T>
     }   //  StAXParserBase()
 
     /**
-     *  Creates a new {@code StAXParser} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  target  The target data structure.
      */
@@ -122,8 +127,8 @@ public abstract class StAXParserBase<T>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Processes the given
-     *  {@linkplain XMLEventReader event reader}.
+     *  <p>{@summary Processes the given
+     *  {@linkplain XMLEventReader event reader}.}</p>
      *
      *  @param  eventReader The XML stream.
      *  @return The target data structure.
@@ -131,6 +136,7 @@ public abstract class StAXParserBase<T>
      */
     @SuppressWarnings( "unchecked" )
     @API( status = EXPERIMENTAL, since = "0.0.7" )
+    @MountPoint( shouldCallSuper = true )
     protected T parse( final XMLEventReader eventReader ) throws SAXException
     {
         final var documentTag = m_DocumentTag.orElseThrow( () -> new SAXException( "Undefined document", new IllegalStateException( "No document tag provided" ) ) );
@@ -138,7 +144,7 @@ public abstract class StAXParserBase<T>
         {
             ScanLoop: while( eventReader.hasNext() )
             {
-                String elementName = null;
+                String elementName;
                 var xmlEvent = eventReader.nextEvent();
                 if( xmlEvent.isStartDocument() )
                 {
@@ -173,7 +179,7 @@ public abstract class StAXParserBase<T>
     }   //  parse()
 
     /**
-     *  Registers an element handler.
+     *  <p>{@summary Registers an element handler.}</p>
      *
      *  @param  elementName The element name.
      *  @param  isDocument  {@true} if the element name is the document
@@ -188,9 +194,9 @@ public abstract class StAXParserBase<T>
     }   //  registerElementHandler()
 
     /**
-     *  Throws an
+     *  <p>{@summary Throws an
      *  {@link XMLStreamException}
-     *  that indicates an unexpected tag at the given location.
+     *  that indicates an unexpected tag at the given location.}</p>
      *
      *  @param  elementName The encountered tag.
      *  @param  location    The location.
@@ -203,7 +209,8 @@ public abstract class StAXParserBase<T>
     }   //  reportUnexpectedTag()
 
     /**
-     *  Retrieves the XML parse event handler for the given element name.
+     *  <p>{@summary Retrieves the XML parse event handler for the given
+     *  element name.}</p>
      *
      *  @param  elementName The name of the element to handle.
      *  @return The requested instance of
@@ -224,7 +231,7 @@ public abstract class StAXParserBase<T>
     }   //  retrieveHandler()
 
     /**
-     *  Sets the target data structure.
+     *  <p>{@summary Sets the target data structure.}</p>
      *
      *  @param  target  The target data structure.
      */

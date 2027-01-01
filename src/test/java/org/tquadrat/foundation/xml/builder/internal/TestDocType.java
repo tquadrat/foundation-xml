@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,12 +17,11 @@
 
 package org.tquadrat.foundation.xml.builder.internal;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 
 import java.net.URI;
@@ -32,16 +31,17 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.spi.InvalidXMLNameException;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link DocType}
+ *  <p>{@summary Tests for the class
+ *  {@link DocType}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestDocType.java 1076 2023-10-03 18:36:07Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: TestDocType.java 1076 2023-10-03 18:36:07Z tquadrat $" )
@@ -52,16 +52,16 @@ public class TestDocType extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Calls some methods from
+     *  <p>{@summary Calls some methods from
      *  {@link DocType}
-     *  to reach the coverage ratio.
+     *  to reach the coverage ratio.}</p>
      */
     @Test
     final void cover()
     {
         skipThreadTest();
 
-        DocType candidate = null;
+        DocType candidate;
         final var elementName = "root";
         final var dtdName = "dtd";
         final var uri = URI.create( "tquadrat.org/foundation" );
@@ -78,17 +78,17 @@ public class TestDocType extends XMLTestBase
     }   //  cover(()
 
     /**
-     *  Tests for the constructors
-     *  {@link DocType#DocType(String,URI)}
+     *  <p>{@summary Tests for the constructors
+     *  {@link DocType#DocType(String, URI)}
      *  and
-     *  {@link DocType#DocType(String,String,URI)}
+     *  {@link DocType#DocType(String, String, URI)}.}</p>
      */
     @Test
     final void testConstructor()
     {
         skipThreadTest();
 
-        DocType candidate = null;
+        DocType candidate;
         final var elementName = "root";
         final var dtdName = "dtd";
         final var uri = URI.create( "tquadrat.org/foundation" );
@@ -103,66 +103,50 @@ public class TestDocType extends XMLTestBase
     }   //  testConstructor()
 
     /**
-     *  Tests for the constructors
-     *  {@link DocType#DocType(String,URI)}
+     *  <p>{@summary Tests for the constructors
+     *  {@link DocType#DocType(String, URI)}
      *  and
-     *  {@link DocType#DocType(String,String,URI)}
+     *  {@link DocType#DocType(String, String, URI)}.}</p>
+     */
+    @Test
+    final void testConstructorWithBlankArgument()
+    {
+        skipThreadTest();
+
+        final var elementName = "root";
+        final var dtdName = "dtd";
+        final var uri = URI.create( "tquadrat.org/foundation" );
+
+        assertThrows( BlankArgumentException.class, () -> new DocType( " ", uri ) );
+        assertThrows( BlankArgumentException.class, () -> new DocType( " ", dtdName, uri ) );
+        assertThrows( BlankArgumentException.class, () -> new DocType( elementName, " ", uri ) );
+    }   //  testConstructorWithBlankArgument()
+
+    /**
+     *  <p>{@summary Tests for the constructors
+     *  {@link DocType#DocType(String, URI)}
+     *  and
+     *  {@link DocType#DocType(String, String, URI)}.}</p>
      */
     @Test
     final void testConstructorWithEmptyArgument()
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        DocType candidate = null;
         final var elementName = "root";
         final var dtdName = "dtd";
         final var uri = URI.create( "tquadrat.org/foundation" );
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            candidate = new DocType( EMPTY_STRING, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new DocType( EMPTY_STRING, dtdName, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new DocType( elementName, EMPTY_STRING, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> new DocType( EMPTY_STRING, uri ) );
+        assertThrows( EmptyArgumentException.class, () -> new DocType( EMPTY_STRING, dtdName, uri ) );
+        assertThrows( EmptyArgumentException.class, () -> new DocType( elementName, EMPTY_STRING, uri ) );
     }   //  testConstructorWithEmptyArgument()
 
     /**
-     *  Tests for the constructors
-     *  {@link DocType#DocType(String,URI)}
+     *  <p>{@summary Tests for the constructors
+     *  {@link DocType#DocType(String, URI)}
      *  and
-     *  {@link DocType#DocType(String,String,URI)}
+     *  {@link DocType#DocType(String, String, URI)}.}</p>
      *
      *  @param  elementName The element name for the doc type, used for the
      *      element name AND the dtd name.
@@ -176,35 +160,13 @@ public class TestDocType extends XMLTestBase
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        DocType candidate = null;
         final var uri = URI.create( "tquadrat.org/foundation" );
 
-        final Class<? extends Throwable> expectedException = InvalidXMLNameException.class;
-        try
-        {
-            candidate = new DocType( elementName, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new DocType( elementName, "dtd", uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        final Class<? extends Throwable> expectedException = elementName.isBlank()
+            ? BlankArgumentException.class
+            : InvalidXMLNameException.class;
+        assertThrows( expectedException, () -> new DocType( elementName, uri ) );
+        assertThrows( expectedException, () -> new DocType( elementName, "dtd", uri ) );
     }   //  testConstructorWithInvalidArgument()
 
     /**
@@ -219,74 +181,15 @@ public class TestDocType extends XMLTestBase
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        DocType candidate = null;
         final var elementName = "root";
         final var dtdName = "dtd";
         final var uri = URI.create( "tquadrat.org/foundation" );
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate = new DocType( null, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new DocType( elementName, null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate = new DocType( null, dtdName, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new DocType( elementName, null, uri );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new DocType( elementName, dtdName, null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new DocType( null, uri ) );
+        assertThrows( NullArgumentException.class, () -> new DocType( elementName, null ) );
+        assertThrows( NullArgumentException.class, () -> new DocType( null, dtdName, uri ) );
+        assertThrows( NullArgumentException.class, () -> new DocType( elementName, null, uri ) );
+        assertThrows( NullArgumentException.class, () -> new DocType( elementName, dtdName, null ) );
     }   //  testConstructorWithNullArgument()
 
     /**
@@ -300,7 +203,7 @@ public class TestDocType extends XMLTestBase
     {
         skipThreadTest();
 
-        DocType candidate = null;
+        DocType candidate;
         final var elementName = "root";
         final var dtdName = "dtd";
         final var uri = URI.create( "tquadrat.org/foundation" );

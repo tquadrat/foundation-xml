@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -23,7 +23,7 @@ import static java.util.Collections.emptySet;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmpty;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.getElementNameValidator;
 import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.repeat;
@@ -40,14 +40,15 @@ import org.tquadrat.foundation.xml.builder.spi.Element;
 import org.tquadrat.foundation.xml.builder.spi.InvalidXMLNameException;
 
 /**
- *  The definition for the XML DocType element.
+ *  <p>{@summary The definition for the XML DocType element.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: DocType.java 1258 2026-06-04 18:33:06Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
+@SuppressWarnings( "NewClassNamingConvention" )
 @ClassVersion( sourceVersion = "$Id: DocType.java 1258 2026-06-04 18:33:06Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.5" )
 public class DocType implements Element
@@ -56,33 +57,34 @@ public class DocType implements Element
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The name of the DTD; may be {@null}.
+     *  <p>{@summary The name of the DTD; may be {@null}.}</p>
      */
     private final String m_DTDName;
 
     /**
-     *  The name of the element that defines the document type.
+     *  <p>{@summary The name of the element that defines the document type.}</p>
      */
     private final String m_ElementName;
 
     /**
-     *  The parent for this {@code DOCTYPE}.
+     *  <p>{@summary The parent for this {@code DOCTYPE}.}</p>
      */
     private Element m_Parent = null;
 
     /**
-     *  The URI for the DTD.
+     *  <p>{@summary The URI for the DTD.}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     private final URI m_URI;
 
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code DocType} instance.<br>
-     *  <br>The given element name is validated using the method that is
+     *  <p>{@summary {@constructor}}</p>
+     *  <p>The given element name is validated using the method that is
      *  provided by
-     *  {@link org.tquadrat.foundation.xml.builder.XMLBuilderUtils#getElementNameValidator()}.
+     *  {@link org.tquadrat.foundation.xml.builder.XMLBuilderUtils#getElementNameValidator()}.</p>
      *
      *  @param  elementName The name of the element that defines the document
      *      type.
@@ -90,7 +92,7 @@ public class DocType implements Element
      */
     public DocType( final String elementName, final URI uri )
     {
-        if( !getElementNameValidator().test( requireNotEmptyArgument( elementName, "elementName" ) ) )
+        if( !getElementNameValidator().test( requireNotBlankArgument( elementName, "elementName" ) ) )
         {
             throw new InvalidXMLNameException( elementName );
         }
@@ -100,7 +102,7 @@ public class DocType implements Element
     }   //  DocType()
 
     /**
-     *  Creates a new {@code DocType} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  elementName The name of the element that defines the document
      *      type.
@@ -109,13 +111,13 @@ public class DocType implements Element
      */
     public DocType( final String elementName, final String dtdName, final URI uri )
     {
-        if( !getElementNameValidator().test( requireNotEmptyArgument( elementName, "elementName" ) ) )
+        if( !getElementNameValidator().test( requireNotBlankArgument( elementName, "elementName" ) ) )
         {
             throw new InvalidXMLNameException( elementName );
         }
         m_ElementName = elementName;
         m_URI = requireNonNullArgument( uri, "uri" );
-        m_DTDName = requireNotEmptyArgument( dtdName, "dtdName" );
+        m_DTDName = requireNotBlankArgument( dtdName, "dtdName" );
     }   //  DocType()
 
         /*---------*\
@@ -170,7 +172,8 @@ public class DocType implements Element
     public final boolean isBlock() { return true; }
 
     /**
-     *  Checks if the doc type is based on a public or a local (system) DTD.
+     *  <p>{@summary Checks if the doc type is based on a public or a local
+     *  (system) DTD.}</p>
      *
      *  @return {@true} if the DTD is public, {@false} if
      *      it is a local DTD.

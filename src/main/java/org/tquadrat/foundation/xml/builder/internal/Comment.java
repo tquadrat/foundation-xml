@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2025 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -34,14 +34,15 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.xml.builder.spi.Element;
 
 /**
- *  This class defines an SGML comment.
+ *  <p>{@summary This class defines an SGML comment.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: Comment.java 1151 2025-10-01 21:32:15Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
+@SuppressWarnings( "NewClassNamingConvention" )
 @ClassVersion( sourceVersion = "$Id: Comment.java 1151 2025-10-01 21:32:15Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.5" )
 public class Comment implements Element
@@ -50,12 +51,13 @@ public class Comment implements Element
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The parent element for this comment.
+     *  <p>{@summary The parent element for this comment.}</p>
      */
     private Element m_Parent;
 
     /**
-     *  The text.
+     *  <p>{@summary The text for this comment.} It may be empty or blank, but
+     *  it may not be {@null}.</p>
      */
     private final String m_Text;
 
@@ -63,7 +65,7 @@ public class Comment implements Element
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The hyphen replacement (escaped).
+     *  <p>{@summary The hyphen replacement (escaped).}</p>
      */
     private static final String HYPHEN_REPLACEMENT;
 
@@ -71,13 +73,14 @@ public class Comment implements Element
     {
         HYPHEN_REPLACEMENT = format( "&#x%x;", (int) CHAR_HYPHEN );
     }
+
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Comment} object.
+     *  <p>{@summary {@constructor}}</p>
      *
-     *  @param  text    The text.
+     *  @param  text    The text; it may be empty or blank, but not {@null}.
      */
     public Comment( final CharSequence text )
     {

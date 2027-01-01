@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,13 +17,11 @@
 
 package org.tquadrat.foundation.xml.builder.internal;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_CHARSEQUENCE;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.createXMLElement;
 
@@ -34,10 +32,10 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link Comment}
+ *  <p>{@summary Tests for the class
+ *  {@link Comment}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: TestComment.java 1076 2023-10-03 18:36:07Z tquadrat $
  */
 @ClassVersion( sourceVersion = "$Id: TestComment.java 1076 2023-10-03 18:36:07Z tquadrat $" )
@@ -48,8 +46,8 @@ public class TestComment extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the constructor
-     *  {@link Comment#Comment(CharSequence)}.
+     *  <p>{@summary Tests for the constructor
+     *  {@link Comment#Comment(CharSequence)}.}</p>
      */
     @Test
     final void testConstructor()
@@ -90,34 +88,15 @@ public class TestComment extends XMLTestBase
     }   //  testConstructor()
 
     /**
-     *  Tests for the constructor
-     *  {@link Comment#Comment(CharSequence)}.
+     *  <p>{@summary Tests for the constructor
+     *  {@link Comment#Comment(CharSequence)}.}</p>
      */
     @Test
     final void testConstructorWithNullArgument()
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        Comment candidate = null;
-
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate = new Comment( null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new Comment( null ) );
     }   //  testConstructorWithNullArgument()
 }
 //  class TestComment
