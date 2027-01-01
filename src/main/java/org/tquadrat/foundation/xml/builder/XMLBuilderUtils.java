@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -24,7 +24,7 @@ import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.nonNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmptyOrBlank;
 import static org.tquadrat.foundation.util.StringUtils.splitString;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.Validator.VALIDATOR_AttributeName;
@@ -57,18 +57,18 @@ import org.tquadrat.foundation.xml.builder.internal.XMLDocumentImpl;
 import org.tquadrat.foundation.xml.builder.internal.XMLElementImpl;
 
 /**
- *  A collection of XML related utility methods and factory methods for XML
- *  elements.
+ *  <p>{@summary A collection of XML related utility methods and factory methods for XML
+ *  elements.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class XMLBuilderUtils
 {
@@ -76,15 +76,15 @@ public final class XMLBuilderUtils
     ====** Inner Classes **====================================================
         \*---------------*/
     /**
-     *  The (default) validators.
+     *  <p>{@summary The (default) validators.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $
      *  @since 0.0.5
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $" )
     @API( status = STABLE, since = "0.0.5" )
     public enum Validator
     {
@@ -92,25 +92,25 @@ public final class XMLBuilderUtils
         ====** Enum Declaration **=============================================
             \*------------------*/
         /**
-         *  The attribute name validator.
+         *  <p>{@summary The attribute name validator.}</p>
          */
         @SuppressWarnings( "synthetic-access" )
         VALIDATOR_AttributeName( XMLBuilderUtils::isValidAttributeName, XMLBuilderUtils::getAttributeNameValidator ),
 
         /**
-         *  The element name validator.
+         *  <p>{@summary The element name validator.}</p>
          */
         @SuppressWarnings( "synthetic-access" )
         VALIDATOR_ElementName( XMLBuilderUtils::isValidElementName, XMLBuilderUtils::getElementNameValidator ),
 
         /**
-         *  The nmtoken validator.
+         *  <p>{@summary The nmtoken validator.}</p>
          */
         @SuppressWarnings( "synthetic-access" )
         VALIDATOR_NMToken( XMLBuilderUtils::isValidNMToken, XMLBuilderUtils::getNMTokenValidator ),
 
         /**
-         *  The namespace prefix validator.
+         *  <p>{@summary The namespace prefix validator.}</p>
          */
         @SuppressWarnings( "synthetic-access" )
         VALIDATOR_Prefix( XMLBuilderUtils::isValidPrefix, XMLBuilderUtils::getPrefixValidator );
@@ -119,27 +119,26 @@ public final class XMLBuilderUtils
         ====** Attributes **===================================================
             \*------------*/
         /**
-         *  The method that retrieves the current validator.
+         *  <p>{@summary The method that retrieves the current validator.}</p>
          */
-        @SuppressWarnings( {"NonFinalFieldInEnum", "FieldMayBeFinal"} )
-        private Supplier<? extends Predicate<CharSequence>> m_CurrentValidatorSupplier;
+        private final Supplier<? extends Predicate<CharSequence>> m_CurrentValidatorSupplier;
 
         /**
-         *  The default validator.
+         *  <p>{@summary The default validator.}</p>
          */
-        @SuppressWarnings( {"FieldMayBeFinal", "NonFinalFieldInEnum"} )
-        private Predicate<CharSequence> m_DefaultValidator;
+        private final Predicate<CharSequence> m_DefaultValidator;
 
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new {@code Validator} instance.
+         *  <p>{@summary {@constructor}}</p>
          *
          *  @param  defaultValidator    The default validator.
          *  @param  currentValidatorSupplier    The method that retrieves the
          *      current validator.
          */
+        @SuppressWarnings( "MethodParameterNamingConvention" )
         private Validator( final Predicate<CharSequence> defaultValidator, final Supplier<? extends Predicate<CharSequence>> currentValidatorSupplier )
         {
             m_CurrentValidatorSupplier = currentValidatorSupplier;
@@ -150,14 +149,14 @@ public final class XMLBuilderUtils
         ====** Methods **======================================================
             \*---------*/
         /**
-         *  Returns the current validator.
+         *  <p>{@summary Returns the current validator.}</p>
          *
          *  @return The current validator.
          */
         public final Predicate<CharSequence> getCurrent() { return m_CurrentValidatorSupplier.get(); }
 
         /**
-         *  Returns the default validator.
+         *  <p>{@summary Returns the default validator.}</p>
          *
          *  @return The default validator.
          */
@@ -167,18 +166,18 @@ public final class XMLBuilderUtils
     //  enum Validator
 
     /**
-     *  The
+     *  <p>{@summary The
      *  {@link EventObject}
-     *  for changes to the validator configuration.
+     *  for changes to the validator configuration.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $
      *  @since 0.0.5
      *
      *  @UMLGraph.link
      */
-    @SuppressWarnings( "PublicInnerClass" )
-    @ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @SuppressWarnings( {"PublicInnerClass", "SerializableDeserializableClassInSecureContext"} )
+    @ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $" )
     @API( status = STABLE, since = "0.0.5" )
     public static class ValidatorChangeEvent extends EventObject
     {
@@ -186,7 +185,8 @@ public final class XMLBuilderUtils
         ====** Static Initialisations **=======================================
             \*------------------------*/
         /**
-         *  The serial version UID for objects of this class: {@value}.
+         *  <p>{@summary The serial version UID for objects of this class:
+         *  {@value}.}</p>
          *
          *  @hidden
          */
@@ -197,21 +197,21 @@ public final class XMLBuilderUtils
         ====** Attributes **===================================================
             \*------------*/
         /**
-         *  The new validator.
+         *  <p>{@summary The new validator.}</p>
          *
          *  @serial
          */
         private final Predicate<CharSequence> m_NewValidator;
 
         /**
-         *  The previous validator.
+         *  <p>{@summary The previous validator.}</p>
          *
          *  @serial
          */
         private final Predicate<CharSequence> m_OldValidator;
 
         /**
-         *  The validator that changed.
+         *  <p>{@summary The validator that changed.}</p>
          *
          *  @serial
          */
@@ -221,7 +221,7 @@ public final class XMLBuilderUtils
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new {@code ValidatorChangeEvent} instance.
+         *  <p>{@summary {@constructor}}</p>
          *
          *  @param  validator   The validator that changed.
          *  @param  oldValidator    The previous validator.
@@ -239,21 +239,21 @@ public final class XMLBuilderUtils
         ====** Methods **======================================================
             \*---------*/
         /**
-         *  Returns the new validator.
+         *  <p>{@summary Returns the new validator.}</p>
          *
          *  @return The new validator.
          */
         public final Predicate<CharSequence> getNewValidator() { return m_NewValidator; }
 
         /**
-         *  Returns the previous validator.
+         *  <p>{@summary Returns the previous validator.}</p>
          *
          *  @return The old validator.
          */
         public final Predicate<CharSequence> getOldValidator() { return m_OldValidator; }
 
         /**
-         *  Gets the validator that was changed.
+         *  <p>{@summary Gets the validator that was changed.}</p>
          *
          *  @return The changed validator.
          */
@@ -262,17 +262,17 @@ public final class XMLBuilderUtils
     //  class ValidatorChangeEvent
 
     /**
-     *  The interface for listeners to
-     *  {@link ValidatorChangeEvent}s
+     *  <p>{@summary The interface for listeners to
+     *  {@link ValidatorChangeEvent}s.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $
      *  @since 0.0.5
      *
      *  @UMLGraph.link
      */
     @FunctionalInterface
-    @ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: XMLBuilderUtils.java 1370 2026-12-31 22:09:27Z tquadrat $" )
     @API( status = STABLE, since = "0.0.5" )
     public static interface ValidatorChangeListener
     {
@@ -280,7 +280,7 @@ public final class XMLBuilderUtils
         ====** Methods **======================================================
             \*---------*/
         /**
-         *  This method gets called each time a validator changes.
+         *  <p>{@summary This method gets called each time a validator changes.}</p>
          *
          *  @param  event   The change event.
          */
@@ -293,22 +293,23 @@ public final class XMLBuilderUtils
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The regular expression for a valid start character of an XML name.
-     *  Usually, the colon (':') is also allowed, but for namespace
+     *  <p>{@summary The regular expression for a valid start character of an
+     *  XML name.} Usually, the colon (':') is also allowed, but for namespace
      *  aware parsers, this is used as the separator between the namespace
-     *  prefix and the name itself.
+     *  prefix and the name itself.</p>
      */
     private static final String XML_NAME_FirstChar = """
         A-Z_a-z\
         \\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\
         \\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\
-        \\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\x{10000}-\\x{EFFFF}""";
+        \\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\x{10000}-\\x{EFFFF}\
+        """;
 
     /**
-     *  The regular expression for a character that is valid for an XML after
-     *  the first character. Usually, the colon (':') is also allowed, but for
-     *  namespace aware parsers, this is used as the separator between the
-     *  namespace prefix and the name itself.
+     *  <p>{@summary The regular expression for a character that is valid for
+     *  an XML name after the first character.} Usually, the colon (':') is
+     *  also allowed, but for namespace aware parsers, this is used as the
+     *  separator between the namespace prefix and the name itself.</p>
      */
     @SuppressWarnings( "ConstantExpression" )
     private static final String XML_NAME_OtherChar = "-"
@@ -319,7 +320,7 @@ public final class XMLBuilderUtils
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The validator change listeners.
+     *  <p>{@summary The validator change listeners.}</p>
      */
     @SuppressWarnings( "StaticCollection" )
     private static final Collection<WeakReference<ValidatorChangeListener>> m_ValidatorChangeListeners = new ArrayList<>();
@@ -328,32 +329,32 @@ public final class XMLBuilderUtils
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The method that validates an XML attribute name.
+     *  <p>{@summary The method that validates an XML attribute name.}</p>
      */
     private static final AtomicReference<Predicate<CharSequence>> m_AttributeNameValidator = new AtomicReference<>( XMLBuilderUtils::isValidAttributeName );
 
     /**
-     *  The method that validates an XML element name.
+     *  <p>{@summary The method that validates an XML element name.}</p>
      */
     private static final AtomicReference<Predicate<CharSequence>> m_ElementNameValidator = new AtomicReference<>( XMLBuilderUtils::isValidElementName );
 
     /**
-     *  The pattern that is used to validate a nmtoken.
+     *  <p>{@summary The pattern that is used to validate a nmtoken.}</p>
      */
     private static final Pattern m_NMTokenPattern;
 
     /**
-     *  The method that validates an XML nmtoken.
+     *  <p>{@summary The method that validates an XML nmtoken.}</p>
      */
     private static final AtomicReference<Predicate<CharSequence>> m_NMTokenValidator =  new AtomicReference<>( XMLBuilderUtils::isValidNMToken );
 
     /**
-     *  The method that validates an XML namespace prefix.
+     *  <p>{@summary The method that validates an XML namespace prefix.}</p>
      */
     private static final AtomicReference<Predicate<CharSequence>> m_PrefixValidator =  new AtomicReference<>( XMLBuilderUtils::isValidPrefix );
 
     /**
-     *  The pattern that is used to validate an XML name.
+     *  <p>{@summary The pattern that is used to validate an XML name.}</p>
      */
     private static final Pattern m_XMLNamePattern;
 
@@ -377,7 +378,7 @@ public final class XMLBuilderUtils
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance allowed for this class.
+     *  <p>{@summary {@noInstance}}</p>
      */
     private XMLBuilderUtils() { throw new PrivateConstructorForStaticClassCalledError( XMLBuilderUtils.class ); }
 
@@ -385,7 +386,7 @@ public final class XMLBuilderUtils
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Adds a validator change listener.
+     *  <p>{@summary Adds a validator change listener.}</p>
      *
      *  @param  listener    The listener.
      */
@@ -400,9 +401,9 @@ public final class XMLBuilderUtils
     }   //  addValidatorChangeListener()
 
     /**
-     *  Composes the
+     *  <p>{@summary Composes the
      *  {@link ProcessingInstruction}
-     *  for the XML file header.
+     *  for the XML file header.}</p>
      *
      *  @param  encoding    The encoding for the resulting document.
      *  @param  standalone  {@true} if the XML document is standalone,
@@ -422,8 +423,8 @@ public final class XMLBuilderUtils
     }   //  composeXMLHeader()
 
     /**
-     *  Creates a
-     *  {@link ProcessingInstruction}.
+     *  <p>{@summary Creates a
+     *  {@link ProcessingInstruction}.}</p>
      *
      *  @param  elementName The name for the processing instruction.
      *  @return The new processing instruction.
@@ -438,8 +439,8 @@ public final class XMLBuilderUtils
     }   //  createProcessingInstruction()
 
     /**
-     *  Creates a
-     *  {@link ProcessingInstruction}.
+     *  <p>{@summary Creates a
+     *  {@link ProcessingInstruction}.}</p>
      *
      *  @param  parent  The document that owns the new procession instruction.
      *  @param  elementName The name for the processing instruction.
@@ -456,8 +457,8 @@ public final class XMLBuilderUtils
     }   //  createProcessingInstruction()
 
     /**
-     *  Creates a
-     *  {@link ProcessingInstruction}.
+     *  <p>{@summary Creates a
+     *  {@link ProcessingInstruction}.}</p>
      *
      *  @param  elementName The name for the processing instruction.
      *  @param  data    The data for the processing instruction.
@@ -473,8 +474,8 @@ public final class XMLBuilderUtils
     }   //  createProcessingInstruction()
 
     /**
-     *  Creates a
-     *  {@link ProcessingInstruction}.
+     *  <p>{@summary Creates a
+     *  {@link ProcessingInstruction}.}</p>
      *
      *  @param  parent  The document that owns the new procession instruction.
      *  @param  elementName The name for the processing instruction.
@@ -520,12 +521,15 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLDocument createXMLDocument( final String elementName )
     {
-        return new XMLDocumentImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final var retValue = new XMLDocumentImpl( requireNotBlankArgument( elementName, "elementName" ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
     }   //  createXMLDocument()
 
     /**
-     *  Creates an XML document that uses the given element for the root
-     *  element.
+     *  <p>{@summary Creates an XML document that uses the given element for
+     *  the root element.}</p>
      *
      *  @param  rootElement The root element.
      *  @return The new XML document.
@@ -533,12 +537,17 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLDocument createXMLDocument( final XMLElement rootElement )
     {
-        return createXMLDocument( requireNonNullArgument( rootElement, "rootElement" ), true );
+        final var retValue = createXMLDocument(
+            requireNonNullArgument( rootElement, "rootElement" ),
+            true );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
     }   //  createXMLDocument()
 
     /**
-     *  Creates an XML document that uses the given element for the root
-     *  element.
+     *  <p>{@summary Creates an XML document that uses the given element for
+     *  the root element.}</p>
      *
      *  @param  rootElement The root element.
      *  @param  standalone  {@true} for a standalone document,
@@ -548,12 +557,17 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLDocument createXMLDocument( final XMLElement rootElement, final boolean standalone )
     {
-        return new XMLDocumentImpl( requireNonNullArgument( rootElement, "rootElement" ), standalone );
+        final var retValue = new XMLDocumentImpl(
+            requireNonNullArgument( rootElement, "rootElement" ),
+            standalone );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
     }   //  createXMLDocument()
 
     /**
-     *  Creates an XML document that uses the given element for the root
-     *  element with the given encoding and DTD.
+     *  <p>{@summary Creates an XML document that uses the given element for
+     *  the root element with the given encoding and DTD.}</p>
      *
      *  @param  rootElement The root element for this document.
      *  @param  encoding    The encoding for the new XML document.
@@ -564,12 +578,19 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLDocument createXMLDocument( final XMLElement rootElement, final Charset encoding, final String name, final URI uri )
     {
-        return new XMLDocumentImpl( requireNonNullArgument( rootElement, "rootElement" ), requireNonNullArgument( encoding, "encoding" ), requireNotEmptyArgument( name, "name" ), requireNonNullArgument( uri, "uri" ) );
+        final var retValue = new XMLDocumentImpl(
+            requireNonNullArgument( rootElement, "rootElement" ),
+            requireNonNullArgument( encoding, "encoding" ),
+            requireNotBlankArgument( name, "name" ),
+            requireNonNullArgument( uri, "uri" ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
     }   //  createXMLDocument()
 
     /**
-     *  Creates an XML document that uses the given element for the root
-     *  element with the given encoding and DTD.
+     *  <p>{@summary Creates an XML document that uses the given element for
+     *  the root element with the given encoding and DTD.}</p>
      *
      *  @param  rootElement The root element for this document.
      *  @param  encoding    The encoding for the new XML document.
@@ -579,17 +600,24 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLDocument createXMLDocument( final XMLElement rootElement, final Charset encoding, final URI uri )
     {
-        return new XMLDocumentImpl( requireNonNullArgument( rootElement, "rootElement" ), requireNonNullArgument( encoding, "encoding" ), requireNonNullArgument( uri, "uri" ) );
+        final var retValue = new XMLDocumentImpl(
+            requireNonNullArgument( rootElement, "rootElement" ),
+            requireNonNullArgument( encoding, "encoding" ),
+            requireNonNullArgument( uri, "uri" ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
     }   //  createXMLDocument()
 
     /**
-     *  Creates an XML element for the given element name that supports
-     *  attributes, namespaces, children, text, {@code CDATA} and comments.<br>
-     *  <br>The given element name is validated using the method that is
+     *  <p>{@summary Creates an XML element for the given element name that
+     *  supports attributes, namespaces, children, text, {@code CDATA} and
+     *  comments.}</p>
+     *  <p>The given element name is validated using the method that is
      *  provided by
-     *  {@link #getElementNameValidator()}.<br>
-     *  <br>The new element allows attributes and children, but will not
-     *  validate them. It also allows text.
+     *  {@link #getElementNameValidator()}.</p>
+     *  <p>The new element allows attributes and children, but will not
+     *  validate them. It also allows text.</p>
      *
      *  @param  elementName The element name.
      *  @return The new XML element.
@@ -597,7 +625,10 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLElement createXMLElement( final String elementName )
     {
-        return new XMLElementImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final var retValue = new XMLElementImpl( requireNotBlankArgument( elementName, "elementName" ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
     }   //  createXMLElement()
 
     /**
@@ -617,7 +648,7 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLElement createXMLElement( final String elementName, final CharSequence text )
     {
-        final XMLElement retValue = new XMLElementImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final XMLElement retValue = new XMLElementImpl( requireNotBlankArgument( elementName, "elementName" ) );
         retValue.addText( requireNonNullArgument( text, "text" ) );
 
         //---* Done *----------------------------------------------------------
@@ -625,14 +656,14 @@ public final class XMLBuilderUtils
     }   //  createXMLElement()
 
     /**
-     *  Creates an XML element for the given element name that supports
-     *  attributes, namespaces, children, text, {@code CDATA} and comments, and
-     *  adds it as child to the given parent.<br>
-     *  <br>The given element name is validated using the method that is
+     *  <p>{@summary Creates an XML element for the given element name that
+     *  supports attributes, namespaces, children, text, {@code CDATA} and
+     *  comments, and adds it as child to the given parent.}</p>
+     *  <p>The given element name is validated using the method that is
      *  provided by
-     *  {@link #getElementNameValidator()}.<br>
-     *  <br>The new element allows attributes and children, but will not
-     *  validate them. It also allows text.
+     *  {@link #getElementNameValidator()}.</p>
+     *  <p>The new element allows attributes and children, but will not
+     *  validate them. It also allows text.</p>
      *
      *  @param  elementName The element name.
      *  @param  parent  The parent element.
@@ -641,7 +672,7 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLElement createXMLElement( final String elementName, final XMLElement parent )
     {
-        final XMLElement retValue = new XMLElementImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final XMLElement retValue = new XMLElementImpl( requireNotBlankArgument( elementName, "elementName" ) );
         requireNonNullArgument( parent, "parent" ).addChild( retValue );
 
         //---* Done *----------------------------------------------------------
@@ -649,14 +680,15 @@ public final class XMLBuilderUtils
     }   //  createXMLElement()
 
     /**
-     *  Creates an XML element for the given element name that supports
-     *  attributes, namespaces, children, text, {@code CDATA} and comments,
-     *  adds the given text, and adds it as child to the given parent.<br>
-     *  <br>The given element name is validated using the method that is
+     *  <p>{@summary Creates an XML element for the given element name that
+     *  supports attributes, namespaces, children, text, {@code CDATA} and
+     *  comments, adds the given text, and adds it as child to the given
+     *  parent.}</p>
+     *  <p>The given element name is validated using the method that is
      *  provided by
-     *  {@link #getElementNameValidator()}.<br>
-     *  <br>The new element allows attributes and children, but will not
-     *  validate them. It also allows text (obviously).
+     *  {@link #getElementNameValidator()}.</p>
+     *  <p>The new element allows attributes and children, but will not
+     *  validate them. It also allows text (obviously).</p>
      *
      *  @param  elementName The element name.
      *  @param  parent  The parent element.
@@ -666,7 +698,7 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLElement createXMLElement( final String elementName, final XMLElement parent, final CharSequence text )
     {
-        final XMLElement retValue = new XMLElementImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final XMLElement retValue = new XMLElementImpl( requireNotBlankArgument( elementName, "elementName" ) );
         retValue.addText( requireNonNullArgument( text, "text" ) );
         requireNonNullArgument( parent, "parent" ).addChild( retValue );
 
@@ -675,13 +707,13 @@ public final class XMLBuilderUtils
     }   //  createXMLElement()
 
     /**
-     *  Creates an XML element for the given tag and adds it as child to the
-     *  given document.<br>
-     *  <br>The given element name is validated using the method that is
+     *  <p>{@summary Creates an XML element for the given tag and adds it as
+     *  child to the given document.}</p>
+     *  <p>The given element name is validated using the method that is
      *  provided by
-     *  {@link #getElementNameValidator()}.<br>
-     *  <br>The new element allows attributes and children, but will not
-     *  validate them. It also allows text.
+     *  {@link #getElementNameValidator()}.</p>
+     *  <p>The new element allows attributes and children, but will not
+     *  validate them. It also allows text.</p>
      *
      *  @param  elementName The element name.
      *  @param  parent  The document.
@@ -690,7 +722,7 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLElement createXMLElement( final String elementName, final XMLDocument parent )
     {
-        final XMLElement retValue = new XMLElementImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final XMLElement retValue = new XMLElementImpl( requireNotBlankArgument( elementName, "elementName" ) );
         requireNonNullArgument( parent, "parent" ).addChild( retValue );
 
         //---* Done *----------------------------------------------------------
@@ -698,13 +730,13 @@ public final class XMLBuilderUtils
     }   //  createXMLElement()
 
     /**
-     *  Creates an XML element for the given tag and with the given text, and
-     *  adds it as child to the given document.<br>
-     *  <br>The given element name is validated using the method that is
+     *  <p>{@summary Creates an XML element for the given tag and with the
+     *  given text, and adds it as child to the given document.}</p>
+     *  <p>The given element name is validated using the method that is
      *  provided by
-     *  {@link #getElementNameValidator()}.<br>
-     *  <br>The new element allows attributes and children, but will not
-     *  validate them. It also allows text (obviously).
+     *  {@link #getElementNameValidator()}.</p>
+     *  <p>The new element allows attributes and children, but will not
+     *  validate them. It also allows text (obviously).</p>
      *
      *  @param  elementName The element name.
      *  @param  parent  The document.
@@ -714,7 +746,7 @@ public final class XMLBuilderUtils
     @API( status = STABLE, since = "0.0.5" )
     public static final XMLElement createXMLElement( final String elementName, final XMLDocument parent, final CharSequence text )
     {
-        final XMLElement retValue = new XMLElementImpl( requireNotEmptyArgument( elementName, "elementName" ) );
+        final XMLElement retValue = new XMLElementImpl( requireNotBlankArgument( elementName, "elementName" ) );
         retValue.addText( requireNonNullArgument( text, "text" ) );
         requireNonNullArgument( parent, "parent" ).addChild( retValue );
 
@@ -723,14 +755,15 @@ public final class XMLBuilderUtils
     }   //  createXMLElement()
 
     /**
-     *  Escapes the characters in a {@code String} using XML entities.<br>
-     *  <br>For example:<br>
-     *  <br>{@code "bread" & "butter"}<br>
-     *  <br>becomes:<br>
-     *  <br><code>&amp;quot;bread&amp;quot; &amp;amp;
-     *  &amp;quot;butter&amp;quot;</code>.<br>
-     *  <br>Delegates to
-     *  {@link StringUtils#escapeXML(CharSequence)}.
+     *  <p>{@summary Escapes the characters in a {@code String} using XML
+     *  entities.}</p>
+     *  <p>For example:</p>
+     *  <p>{@code "bread" & "butter"}</p>
+     *  <p>becomes:</p>
+     *  <p><code>&amp;quot;bread&amp;quot; &amp;amp;
+     *  &amp;quot;butter&amp;quot;</code>.</p>
+     *  <p>Delegates to
+     *  {@link StringUtils#escapeXML(CharSequence)}.</p>
      *
      *  @param  input   The {@code String} to escape, may be null.
      *  @return A new escaped {@code String}, or {@null} if the
@@ -742,16 +775,16 @@ public final class XMLBuilderUtils
     public static String escapeXML( final CharSequence input ) { return StringUtils.escapeXML( input ); }
 
     /**
-     *  Escapes the characters in a {@code String} using XML entities and
-     *  writes them to an
-     *  {@link Appendable}.<br>
-     *  <br>For example:<br>
-     *  <br>{@code "bread" & "butter"}<br>
-     *  <br>becomes:<br>
-     *  <br><code>&amp;quot;bread&amp;quot; &amp;amp;
-     *  &amp;quot;butter&amp;quot;</code>.<br>
-     *  <br>Delegates to
-     *  {@link StringUtils#escapeXML(Appendable,CharSequence)}.
+     *  <p>{@summary Escapes the characters in a {@code String} using XML
+     *  entities and writes them to an instance of
+     *  {@link Appendable}.}</p>
+     *  <p>For example:</p>
+     *  <p>{@code "bread" & "butter"}</p>
+     *  <p>becomes:</p>
+     *  <p><code>&amp;quot;bread&amp;quot; &amp;amp;
+     *  &amp;quot;butter&amp;quot;</code>.</p>
+     *  <p>Delegates to
+     *  {@link StringUtils#escapeXML(Appendable, CharSequence)}.</p>
      *
      *  @param  appendable  The appendable object receiving the escaped string.
      *  @param  input   The {@code String} to escape, may be {@null}.
@@ -771,7 +804,7 @@ public final class XMLBuilderUtils
     }   //  escapeXML()
 
     /**
-     *  Returns the method to validate attribute names.
+     *  <p>{@summary Returns the method to validate attribute names.}</p>
      *
      *  @return The validator method.
      */
@@ -779,7 +812,7 @@ public final class XMLBuilderUtils
     public static final Predicate<CharSequence> getAttributeNameValidator() { return m_AttributeNameValidator.get(); }
 
     /**
-     *  Returns the method to validate element names.
+     *  <p>{@summary Returns the method to validate element names.}</p>
      *
      *  @return The validator method.
      */
@@ -787,7 +820,7 @@ public final class XMLBuilderUtils
     public static final Predicate<CharSequence> getElementNameValidator() { return m_ElementNameValidator.get(); }
 
     /**
-     *  Returns the method to validate {@code nmtoken}s.
+     *  <p>{@summary Returns the method to validate {@code nmtoken}s.}</p>
      *
      *  @return The validator method.
      */
@@ -795,7 +828,7 @@ public final class XMLBuilderUtils
     public static final Predicate<CharSequence> getNMTokenValidator() { return m_NMTokenValidator.get(); }
 
     /**
-     *  Returns the method to validate prefixes.
+     *  <p>{@summary Returns the method to validate prefixes.}</p>
      *
      *  @return The validator method.
      */
@@ -803,11 +836,11 @@ public final class XMLBuilderUtils
     public static final Predicate<CharSequence> getPrefixValidator() { return m_PrefixValidator.get(); }
 
     /**
-     *  The default implementation for an attribute name validator.
+     *  <p>{@summary The default implementation for an attribute name
+     *  validator.}</p>
      *
      *  @param  attributeName   The name to test.
-     *  @return {@true} if the given name is valid, {@false}
-     *  otherwise.
+     *  @return {@true} if the given name is valid, {@false} otherwise.
      *
      *  @see #getAttributeNameValidator()
      */
@@ -840,11 +873,11 @@ public final class XMLBuilderUtils
     }   //  isValidAttributeName()
 
     /**
-     *  The default implementation for an element name validator.
+     *  <p>{@summary The default implementation for an element name
+     *  validator.}</p>
      *
      *  @param  elementName   The name to test.
-     *  @return {@true} if the given name is valid, {@false}
-     *  otherwise.
+     *  @return {@true} if the given name is valid, {@false} otherwise.
      *
      *  @see #getElementNameValidator()
      */
@@ -877,11 +910,10 @@ public final class XMLBuilderUtils
     }   //  isValidElementName()
 
     /**
-     *  The default implementation for an NMToken validator.
+     *  <p>{@summary The default implementation for an NMToken validator.}</p>
      *
      *  @param  nmtoken   The NMToken to test.
-     *  @return {@true} if the given NMToke is valid, {@false}
-     *  otherwise.
+     *  @return {@true} if the given NMToke is valid, {@false} otherwise.
      *
      *  @see #getNMTokenValidator()
      */
@@ -895,11 +927,10 @@ public final class XMLBuilderUtils
     }   //  isValidNMToken()
 
     /**
-     *  The default implementation for a prefix validator.
+     *  <p>{@summary The default implementation for a prefix validator.}</p>
      *
      *  @param  prefix  The prefix to test.
-     *  @return {@true} if the given prefix is valid, {@false}
-     *  otherwise.
+     *  @return {@true} if the given prefix is valid, {@false} otherwise.
      *
      *  @see #getPrefixValidator()
      */
@@ -913,7 +944,7 @@ public final class XMLBuilderUtils
     }   //  isValidPrefix()
 
     /**
-     *  Removes the given validator change listener.
+     *  <p>{@summary Removes the given validator change listener.}</p>
      *
      *  @param  listener    The listener to remove.
      */
@@ -946,8 +977,8 @@ public final class XMLBuilderUtils
     }   //  removeValidatorChangeListener()
 
     /**
-     *  Sets the validators back to the default configuration. The current
-     *  validators are abandoned.
+     *  <p>{@summary Sets the validators back to the default configuration.}
+     *  The current validators are abandoned.</p>
      *
      *  @see #getAttributeNameValidator()
      *  @see #getElementNameValidator()
@@ -969,7 +1000,7 @@ public final class XMLBuilderUtils
     }   //  restoreDefaultValidators()
 
     /**
-     *  Sets the method to validate attribute names.
+     *  <p>{@summary Sets the method to validate attribute names.}</p>
      *
      *  @param  validator The validator method.
      */
@@ -992,7 +1023,7 @@ public final class XMLBuilderUtils
     }   //  setAttributeNameValidator()
 
     /**
-     *  Sets the method to validate element names.
+     *  <p>{@summary Sets the method to validate element names.}</p>
      *
      *  @param  validator The validator method.
      */
@@ -1015,7 +1046,7 @@ public final class XMLBuilderUtils
     }   //  setElementNameValidator()
 
     /**
-     *  Sets the method to validate {@code nmtoken}s.
+     *  <p>{@summary Sets the method to validate {@code nmtoken}s.}</p>
      *
      *  @param  validator The validator method.
      */
@@ -1038,7 +1069,7 @@ public final class XMLBuilderUtils
     }   //  setNMTokenValidator()
 
     /**
-     *  Sets the method to validate prefixes.
+     *  <p>{@summary Sets the method to validate prefixes.}</p>
      *
      *  @param  validator The validator method.
      */
@@ -1072,18 +1103,18 @@ public final class XMLBuilderUtils
     public static final String stripXMLComments( final CharSequence input ) { return StringUtils.stripXMLComments( input ); }
 
     /**
-     *  Unescapes an XML string containing XML entity escapes to a string
-     *  containing the actual Unicode characters corresponding to the
-     *  escapes.<br>
-     *  <br>If an entity is unrecognised, it is left alone, and inserted
+     *  <p>{@summary Unescapes an XML string containing XML entity escapes to a
+     *  string containing the actual Unicode characters corresponding to the
+     *  escapes.}</p>
+     *  <p>If an entity is unrecognised, it is left alone, and inserted
      *  verbatim into the result string. e.g. &quot;&amp;gt;&amp;zzzz;x&quot;
-     *  will become &quot;&gt;&amp;zzzz;x&quot;.<br>
-     *  <br>Delegates to
-     *  {@link StringUtils#unescapeXML(CharSequence)}.
+     *  will become &quot;&gt;&amp;zzzz;x&quot;.</p>
+     *  <p>Delegates to
+     *  {@link StringUtils#unescapeXML(CharSequence)}.</p>
      *
      *  @param  input The {@code String} to unescape, may be {@null}.
-     *  @return A new unescaped {@code String}, {@null} if the given
-     *      string was already {@null}.
+     *  @return A new unescaped {@code String}, {@null} if the given string
+     *      was already {@null}.
      *
      *  @see #escapeXML(CharSequence)
      *  @see #escapeXML(Appendable,CharSequence)
@@ -1092,15 +1123,15 @@ public final class XMLBuilderUtils
     public static final String unescapeXML( final CharSequence input ) { return StringUtils.unescapeXML( input ); }
 
     /**
-     *  Unescapes an XML String containing XML entity escapes to a String
-     *  containing the actual Unicode characters corresponding to the escapes
-     *  and writes it to the given
-     *  {@link Appendable}.<br>
-     *  <br>If an entity is unrecognised, it is left alone, and inserted
+     *  <p>{@summary Unescapes an XML String containing XML entity escapes to a
+     *  String containing the actual Unicode characters corresponding to the
+     *  escapes and writes it to the given
+     *  {@link Appendable}.}</p>
+     *  <p>If an entity is unrecognised, it is left alone, and inserted
      *  verbatim into the result string. e.g. &quot;&amp;gt;&amp;zzzz;x&quot;
-     *  will become &quot;&gt;&amp;zzzz;x&quot;.<br>
-     *  <br>Delegates to
-     *  {@link StringUtils#unescapeXML(Appendable,CharSequence)}.
+     *  will become &quot;&gt;&amp;zzzz;x&quot;.</p>
+     *  <p>Delegates to
+     *  {@link StringUtils#unescapeXML(Appendable, CharSequence)}.</p>
      *
      *  @param  appendable  The appendable receiving the unescaped string.
      *  @param  input The {@code String} to unescape, may be {@null}.

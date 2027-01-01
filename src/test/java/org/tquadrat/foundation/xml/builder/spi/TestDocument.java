@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,15 +17,14 @@
 
 package org.tquadrat.foundation.xml.builder.spi;
 
-import static java.lang.String.format;
 import static java.util.Collections.emptyMap;
 import static java.util.Collections.emptySet;
 import static org.easymock.EasyMock.expect;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 
 import java.util.Optional;
@@ -33,18 +32,19 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the default methods in the interface
- *  {@link Document}.
+ *  <p>{@summary Some tests for the default methods in the interface
+ *  {@link Document}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestDocument.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestDocument.java 1373 2027-01-01 13:01:07Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestDocument.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestDocument.java 1373 2027-01-01 13:01:07Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.TestDocument" )
 public class TestDocument extends XMLTestBase
 {
@@ -52,20 +52,20 @@ public class TestDocument extends XMLTestBase
     ====** Inner Classes **====================================================
         \*---------------*/
     /**
-     *  An implementation of
-     *  {@link Document}.
+     *  <p>{@summary An implementation of
+     *  {@link Document}.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: TestDocument.java 1076 2023-10-03 18:36:07Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: TestDocument.java 1373 2027-01-01 13:01:07Z tquadrat $
      */
-    @ClassVersion( sourceVersion = "$Id: TestDocument.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: TestDocument.java 1373 2027-01-01 13:01:07Z tquadrat $" )
     private final class CandidateDocument implements Document<Element>
     {
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new {@code CandidateDocument} instance.
+         *  <p>{@summary {@constructor}}</p>
          */
         @SuppressWarnings( "synthetic-access" )
         public CandidateDocument()
@@ -73,6 +73,9 @@ public class TestDocument extends XMLTestBase
             m_RootElement = mockElement( "rootElement" );
             expect( m_RootElement.getAttribute( "attribute" ) )
                 .andReturn( Optional.empty() )
+                .anyTimes();
+            expect( m_RootElement.getAttribute( " " ) )
+                .andThrow( new BlankArgumentException() )
                 .anyTimes();
             expect( m_RootElement.getAttribute( EMPTY_STRING ) )
                 .andThrow( new EmptyArgumentException() )
@@ -90,13 +93,13 @@ public class TestDocument extends XMLTestBase
                 .andReturn( "<rootElement/>" )
                 .anyTimes();
             replayAll();
-        }
+        }   //  CandidateDocument()
 
             /*------------*\
         ====** Attributes **===================================================
             \*------------*/
         /**
-         *  The root element.
+         *  <p>{@summary The root element.}</p>
          */
         private final Element m_RootElement;
 
@@ -115,8 +118,8 @@ public class TestDocument extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the default methods in the interface
-     *  {@link Document}.
+     *  <p>{@summary Tests for the default methods in the interface
+     *  {@link Document}.}</p>
      */
     @Test
     final void testDocument()
@@ -147,8 +150,22 @@ public class TestDocument extends XMLTestBase
     }   //  testDocument()
 
     /**
-     *  Tests for the default methods in the interface
-     *  {@link Document}.
+     *  <p>{@summary Tests for the default methods in the interface
+     *  {@link Document}.}</p>
+     */
+    @Test
+    final void testDocumentWithBlankArgument()
+    {
+        skipThreadTest();
+
+        final var candidate = new CandidateDocument();
+
+        assertThrows( BlankArgumentException.class, () -> candidate.getAttribute( " " ) );
+    }   //  testDocumentWithBlankArgument()
+
+    /**
+     *  <p>{@summary Tests for the default methods in the interface
+     *  {@link Document}.}</p>
      */
     @Test
     final void testDocumentWithEmptyArgument()
@@ -157,23 +174,12 @@ public class TestDocument extends XMLTestBase
 
         final var candidate = new CandidateDocument();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            candidate.getAttribute( EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> candidate.getAttribute( EMPTY_STRING ) );
     }   //  testDocumentWithEmptyArgument()
 
     /**
-     *  Tests for the default methods in the interface
-     *  {@link Document}.
+     *  <p>{@summary Tests for the default methods in the interface
+     *  {@link Document}.}</p>
      */
     @Test
     final void testDocumentWithNullArgument()
@@ -182,18 +188,7 @@ public class TestDocument extends XMLTestBase
 
         final var candidate = new CandidateDocument();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate.getAttribute( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> candidate.getAttribute( null ) );
     }   //  testDocumentWithNullArgument()
 }
 //  class TestDocument

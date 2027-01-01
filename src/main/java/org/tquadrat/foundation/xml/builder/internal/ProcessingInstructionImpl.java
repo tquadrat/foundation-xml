@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -23,7 +23,7 @@ import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.tquadrat.foundation.lang.CommonConstants.CR;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmpty;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.getElementNameValidator;
 import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.repeat;
@@ -44,16 +44,16 @@ import org.tquadrat.foundation.xml.builder.spi.Element;
 import org.tquadrat.foundation.xml.builder.spi.InvalidXMLNameException;
 
 /**
- *  The implementation for the interface
- *  {@link ProcessingInstruction}.
+ *  <p>{@summary The implementation for the interface
+ *  {@link ProcessingInstruction}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ProcessingInstructionImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: ProcessingInstructionImpl.java 1373 2027-01-01 13:01:07Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: ProcessingInstructionImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ProcessingInstructionImpl.java 1373 2027-01-01 13:01:07Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.5" )
 public final class ProcessingInstructionImpl implements ProcessingInstruction
 {
@@ -61,23 +61,23 @@ public final class ProcessingInstructionImpl implements ProcessingInstruction
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The attributes for the processing instruction.
+     *  <p>{@summary The attributes for the processing instruction.}</p>
      */
     @SuppressWarnings( "UseOfConcreteClass" )
     private final AttributeSupport m_Attributes;
 
     /**
-     *  The data for the processing instruction.
+     *  <p>{@summary The data for the processing instruction.}</p>
      */
     private final LazyList<String> m_Data = LazyList.use( false, ArrayList::new );
 
     /**
-     *  The name for this processing instruction.
+     *  <p>{@summary The name for this processing instruction.}</p>
      */
     private final String m_ElementName;
 
     /**
-     *  The parent for this processing instruction.
+     *  <p>{@summary The parent for this processing instruction.}</p>
      */
     private Element m_Parent = null;
 
@@ -85,14 +85,14 @@ public final class ProcessingInstructionImpl implements ProcessingInstruction
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code ProcessingInstruction} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  name    The name for this processing instruction.
      */
     public ProcessingInstructionImpl( final String name ) { this( name, null ); }
 
     /**
-     *  Creates the {@code ProcessingInstruction} instance for the XML header.
+     *  <p>{@summary Creates the {@class} instance for the XML header.}</p>
      */
     @SuppressWarnings( "ThisEscapedInObjectConstruction" )
     public ProcessingInstructionImpl()
@@ -107,7 +107,7 @@ public final class ProcessingInstructionImpl implements ProcessingInstruction
     }   //  ProcessingInstruction()
 
     /**
-     *  Creates a new {@code ProcessingInstruction} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  name    The name for this processing instruction.
      *  @param  data    The data for the processing instruction; can be
@@ -116,7 +116,7 @@ public final class ProcessingInstructionImpl implements ProcessingInstruction
     @SuppressWarnings( "ThisEscapedInObjectConstruction" )
     public ProcessingInstructionImpl( final String name, final CharSequence data )
     {
-        if( !getElementNameValidator().test( requireNotEmptyArgument( name, "name" ) ) )
+        if( !getElementNameValidator().test( requireNotBlankArgument( name, "name" ) ) )
         {
             throw new InvalidXMLNameException( name );
         }
@@ -135,7 +135,7 @@ public final class ProcessingInstructionImpl implements ProcessingInstruction
     @Override
     public final ProcessingInstruction addData( final CharSequence data )
     {
-        m_Data.add( requireNotEmptyArgument( data, "data" ).toString() );
+        m_Data.add( requireNotBlankArgument( data, "data" ).toString() );
 
         //---* Done *----------------------------------------------------------
         return this;
@@ -245,10 +245,6 @@ public final class ProcessingInstructionImpl implements ProcessingInstruction
         final var newLine = prettyPrint ? CR : EMPTY_STRING;
 
         //---* Render the element *--------------------------------------------
-//        final var retValue = STR."""
-//            \{indentation}<?\{m_ElementName}\{text}?>\{newLine}\
-//            """;
-
         final var retValue = "%3$s<?%1$s%2$s?>%4$s".formatted( m_ElementName, text, indentation, newLine );
 
         //---* Done *----------------------------------------------------------

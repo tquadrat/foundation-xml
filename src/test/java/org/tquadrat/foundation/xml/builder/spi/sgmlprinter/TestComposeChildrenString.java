@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,10 +17,8 @@
 
 package org.tquadrat.foundation.xml.builder.spi.sgmlprinter;
 
-import static java.lang.String.format;
 import static java.util.Collections.emptyList;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.createXMLElement;
 import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.composeChildrenString;
 
@@ -33,54 +31,32 @@ import org.tquadrat.foundation.xml.builder.spi.SGMLPrinter;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link SGMLPrinter}.
+ *  <p>{@summary Tests for the class
+ *  {@link SGMLPrinter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestComposeChildrenString.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestComposeChildrenString.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestComposeChildrenString.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestComposeChildrenString.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.sgmlprinter.TestComposeChildrenString" )
 public class TestComposeChildrenString extends XMLTestBase
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeChildrenString(int,boolean, Element,java.util.Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeChildrenString(int, boolean, Element, java.util.Collection)}.}</p>
      */
     @Test
     final void testComposeChildrenStringWithNullArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            composeChildrenString( 0, true, null, emptyList() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> composeChildrenString( 0, true, null, emptyList() ) );
 
         final Element candidateElement = createXMLElement( "test" );
-        try
-        {
-            composeChildrenString( 0, true, candidateElement, null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> composeChildrenString( 0, true, candidateElement, null ) );
     }   //  testComposeChildrenStringWithNullArgument()
 }
 //  class TestComposeChildrenString

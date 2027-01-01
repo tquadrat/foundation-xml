@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -18,13 +18,11 @@
 package org.tquadrat.foundation.xml.parse;
 
 import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.stream.Collectors.joining;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
 import java.io.StringReader;
 import java.util.stream.IntStream;
 
@@ -40,13 +38,13 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 /**
- *  Test class for
- *  {@link AdvancedContentHandler}.
+ *  <p>{@summary Test class for
+ *  {@link AdvancedContentHandler}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestAdvancedContentHandler.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestAdvancedContentHandler.java 1369 2026-12-31 17:19:49Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestAdvancedContentHandler.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestAdvancedContentHandler.java 1369 2026-12-31 17:19:49Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.parse.TestAdvancedContentHandler" )
 public class TestAdvancedContentHandler extends XMLTestBase
 {
@@ -54,7 +52,7 @@ public class TestAdvancedContentHandler extends XMLTestBase
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The number of properties: {@value}.
+     *  <p>{@summary The number of properties: {@value}.}</p>
      */
     public static final int NUMBER_OF_PROPERTIES = 15;
 
@@ -62,7 +60,7 @@ public class TestAdvancedContentHandler extends XMLTestBase
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The properties "Stream".
+     *  <p>{@summary The properties "Stream".}</p>
      */
     @SuppressWarnings( "StaticVariableMayNotBeInitialized" )
     private static String m_Properties;
@@ -71,7 +69,7 @@ public class TestAdvancedContentHandler extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Performs the setup for all tests in the class.
+     *  <p>{@summary Performs the setup for all tests in the class.}</p>
      *
      *  @throws Exception   Something has gone wrong during the setup.
      */
@@ -85,9 +83,9 @@ public class TestAdvancedContentHandler extends XMLTestBase
     }   //  setUpAll()
 
     /**
-     *  This method mainly performs the test for the class
+     *  <p>{@summary This method mainly performs the test for the class
      *  {@link AdvancedContentHandler}
-     *  as far as this is possible for an abstract class.
+     *  as far as this is possible for an abstract class.}</p>
      *
      *  @throws SAXException    Something went wrong unexpectedly.
      */
@@ -104,41 +102,13 @@ public class TestAdvancedContentHandler extends XMLTestBase
         final var inputSource = new InputSource( stringReader );
 
         //---* Create the PropertiesReader object *----------------------------
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        PropertiesReader xmlReader;
-        try
-        {
-            xmlReader = new PropertiesReader( null );
-            assertNotNull( xmlReader );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new PropertiesReader( null ) );
 
-        xmlReader = new PropertiesReader( contentHandler );
+        final var xmlReader = assertDoesNotThrow( () -> new PropertiesReader( contentHandler ) );
         assertNotNull( xmlReader );
 
         //---* Parse *---------------------------------------------------------
-        try
-        {
-            xmlReader.parse( inputSource );
-        }
-        catch( final IOException e )
-        {
-            fail( "IOException was thrown: " + e.getLocalizedMessage() );
-        }
-        catch( final SAXException e )
-        {
-            fail( "SAXException was thrown: " + e.getLocalizedMessage() );
-        }
+        assertDoesNotThrow( () -> xmlReader.parse( inputSource ) );
     }   //  testParse()
 }
 //  class TestAdvancedContentHandler

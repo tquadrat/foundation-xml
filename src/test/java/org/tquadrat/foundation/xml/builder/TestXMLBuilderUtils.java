@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -25,13 +25,13 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the class
- *  {@link XMLBuilderUtils}
+ *  <p>{@summary Some tests for the class
+ *  {@link XMLBuilderUtils}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestXMLBuilderUtils.java 1030 2022-04-06 13:42:02Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestXMLBuilderUtils.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestXMLBuilderUtils.java 1030 2022-04-06 13:42:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestXMLBuilderUtils.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.TestXMLBuilderUtils" )
 public class TestXMLBuilderUtils extends XMLTestBase
 {
@@ -39,7 +39,7 @@ public class TestXMLBuilderUtils extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Validates whether the class is static.
+     *  <p>{@summary Validates whether the class is static.}</p>
      */
     @Test
     final void validateClass()

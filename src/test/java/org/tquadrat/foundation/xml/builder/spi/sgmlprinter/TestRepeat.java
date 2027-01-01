@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -34,10 +34,10 @@ import org.tquadrat.foundation.xml.helper.XMLTestBase;
  *  Tests for the class
  *  {@link SGMLPrinter}.
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRepeat.java 1030 2022-04-06 13:42:02Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestRepeat.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestRepeat.java 1030 2022-04-06 13:42:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestRepeat.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.sgmlprinter.TestRepeat" )
 public class TestRepeat extends XMLTestBase
 {
@@ -45,10 +45,10 @@ public class TestRepeat extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the methods
+     *  <p>{@summary Tests for the methods
      *  {@link SGMLPrinter#repeat(int)}
      *  and
-     *  {@link SGMLPrinter#repeat(int,int)}.
+     *  {@link SGMLPrinter#repeat(int, int)}.}</p>
      */
     @Test
     final void testRepeat()
@@ -70,7 +70,7 @@ public class TestRepeat extends XMLTestBase
                 if( expectedSize > 0 )
                 {
                     //noinspection ImplicitNumericConversion
-                    assertTrue( result.chars().allMatch( c -> c == ' ' ) );
+                    assertTrue( result.chars().allMatch( character -> character == ' ' ) );
                 }
 
                 if( additionalBlanks == 0 )
@@ -81,7 +81,7 @@ public class TestRepeat extends XMLTestBase
                     if( expectedSize > 0 )
                     {
                         //noinspection ImplicitNumericConversion
-                        assertTrue( result.chars().allMatch( c -> c == ' ' ) );
+                        assertTrue( result.chars().allMatch( character -> character == ' ' ) );
                     }
                 }
             }

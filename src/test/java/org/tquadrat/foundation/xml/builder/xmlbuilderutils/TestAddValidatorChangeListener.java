@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,10 +17,8 @@
 
 package org.tquadrat.foundation.xml.builder.xmlbuilderutils;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.addValidatorChangeListener;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.removeValidatorChangeListener;
 
@@ -34,13 +32,13 @@ import org.tquadrat.foundation.xml.builder.XMLBuilderUtils.ValidatorChangeListen
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the class
- *  {@link XMLBuilderUtils}
+ *  <p>{@summary Some tests for the class
+ *  {@link XMLBuilderUtils}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestAddValidatorChangeListener.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestAddValidatorChangeListener.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestAddValidatorChangeListener.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestAddValidatorChangeListener.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.xmlbuilderutils.TestAddValidatorChangeListener" )
 public class TestAddValidatorChangeListener extends XMLTestBase
 {
@@ -48,10 +46,10 @@ public class TestAddValidatorChangeListener extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for
+     *  <p>{@summary Tests for
      *  {@link XMLBuilderUtils#addValidatorChangeListener(ValidatorChangeListener)}
      *  and
-     *  {@link XMLBuilderUtils#removeValidatorChangeListener(ValidatorChangeListener)}.
+     *  {@link XMLBuilderUtils#removeValidatorChangeListener(ValidatorChangeListener)}.}</p>
      */
     @SuppressWarnings( "AnonymousInnerClassMayBeStatic" )
     @Test
@@ -94,26 +92,15 @@ public class TestAddValidatorChangeListener extends XMLTestBase
     }   //  testAddRemoveValidatorChangeListener()
 
     /**
-     *  Tests for
-     *  {@link XMLBuilderUtils#addValidatorChangeListener(ValidatorChangeListener)}.
+     *  <p>{@summary Tests for
+     *  {@link XMLBuilderUtils#addValidatorChangeListener(ValidatorChangeListener)}.}</p>
      */
     @Test
     final void testAddValidatorChangeListenerWithNullArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            addValidatorChangeListener( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> addValidatorChangeListener( null ) );
     }   //  testAddValidatorChangeListenerNull()
 }
 //  class TestAddValidatorChangeListener

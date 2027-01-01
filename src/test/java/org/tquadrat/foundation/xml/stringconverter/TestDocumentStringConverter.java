@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2021 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,13 +17,11 @@
 
 package org.tquadrat.foundation.xml.stringconverter;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 
@@ -43,13 +41,13 @@ import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
 /**
- *  Tests for the class
- *  {@link org.tquadrat.foundation.util.stringconverter.DocumentStringConverter}.
+ *  <p>{@summary Tests for the class
+ *  {@link org.tquadrat.foundation.util.stringconverter.DocumentStringConverter}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestDocumentStringConverter.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestDocumentStringConverter.java 1369 2026-12-31 17:19:49Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestDocumentStringConverter.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestDocumentStringConverter.java 1369 2026-12-31 17:19:49Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.stringconverter.TestDocumentStringConverter" )
 public class TestDocumentStringConverter extends TestBaseClass
 {
@@ -57,8 +55,8 @@ public class TestDocumentStringConverter extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  The tests for
-     *  {@link DocumentStringConverter}.
+     *  <p>{@summary The tests for
+     *  {@link DocumentStringConverter}.}</p>
      */
     @Test
     final void testConversion()
@@ -71,57 +69,14 @@ public class TestDocumentStringConverter extends TestBaseClass
         assertNull( candidate.fromString( null ) );
         assertNull( candidate.toString( null ) );
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-        try
-        {
-            candidate.fromString( EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.fromString( " " );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.fromString( "Fußpilz" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( EMPTY_STRING ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( " " ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( "Fußpilz" ) );
     }   //  testConversion()
 
     /**
-     *  The tests for
-     *  {@link DocumentStringConverter}.
+     *  <p>{@summary The tests for
+     *  {@link DocumentStringConverter}.}</p>
      *
      *  @param  value   The value for the tests.
      */
@@ -137,9 +92,6 @@ public class TestDocumentStringConverter extends TestBaseClass
         final var candidate = container.get();
         assertNotNull( candidate );
 
-        out.println( candidate.toString( value ) );
-        out.println( "-".repeat( 20 ) );
-
         if( isNull( value ) )
         {
             assertEquals( value, candidate.fromString( candidate.toString( value ) ) );
@@ -151,8 +103,8 @@ public class TestDocumentStringConverter extends TestBaseClass
     }   //  testValueConversion()
 
     /**
-     *  Provides test values for
-     *  {@link #testValueConversion(Document)}.
+     *  <p>{@summary Provides test values for
+     *  {@link #testValueConversion(Document)}.}</p>
      *
      *  @return The test values.
      *  @throws Exception   Something unexpected went wrong.

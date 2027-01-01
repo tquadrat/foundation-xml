@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -25,37 +25,31 @@ import java.util.Objects;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  The implementation for an employee's data set for the XML tests.
+ *  <p>{@summary The implementation for an employee's data set for the XML
+ *  tests.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Employee.java 820 2020-12-29 20:34:22Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Employee.java 1369 2026-12-31 17:19:49Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: Employee.java 820 2020-12-29 20:34:22Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Employee.java 1369 2026-12-31 17:19:49Z tquadrat $" )
 public class Employee implements Serializable
 {
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-    /**
-     *  An empty array of {@code Employee} objects.
-     */
-    public static final Employee [] EMPTY_Employee_ARRAY = new Employee [0];
-
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The employee id.
+     *  <p>{@summary The employee id.}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     private int m_Id;
 
     /**
-     *  The name.
+     *  <p>{@summary The name.}</p>
      */
     private String m_Name;
 
     /**
-     *  The title.
+     *  <p>{@summary The title.}</p>
      */
     private String m_Title;
 
@@ -63,7 +57,8 @@ public class Employee implements Serializable
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -74,7 +69,7 @@ public class Employee implements Serializable
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Employee} instance.
+     *  <p>{@summary {@constructor}}</p>
      */
     @SuppressWarnings( "RedundantNoArgConstructor" )
     public Employee()
@@ -93,7 +88,7 @@ public class Employee implements Serializable
     public final boolean equals( final Object obj )
     {
         var retValue = this == obj;
-        if( !retValue && (obj instanceof Employee other) )
+        if( !retValue && (obj instanceof final Employee other) )
         {
             retValue = m_Id == other.m_Id
                 && m_Name.equals( other.m_Name )
@@ -112,21 +107,21 @@ public class Employee implements Serializable
     public final int hashCode() { return Objects.hash( m_Id, m_Name, m_Title ); }
 
     /**
-     *  Sets the employee id.
+     *  <p>{@summary Sets the employee id.}</p>
      *
      *  @param  id  The id
      */
     public final void setId( final int id ) { m_Id = id; }
 
     /**
-     *  Sets the name of the employee.
+     *  <p>{@summary Sets the name of the employee.}</p>
      *
      *  @param  name    The name.
      */
     public final void setName( final String name ) { m_Name = name; }
 
     /**
-     *  Sets the employee's title.
+     *  <p>{@summary Sets the employee's title.}</p>
      *
      *  @param  title   The title.
      */
@@ -139,7 +134,7 @@ public class Employee implements Serializable
     public final String toString()
     {
         return "Employee [m_Id=" + m_Id + ", m_Name=" + m_Name + ", m_Title=" + m_Title + "]";
-    }
+    }   //  toString()
 }
 //  class Employee
 

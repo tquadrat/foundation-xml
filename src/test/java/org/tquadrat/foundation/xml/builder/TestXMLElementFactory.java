@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,12 +17,10 @@
 
 package org.tquadrat.foundation.xml.builder;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.createXMLDocument;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.createXMLElement;
@@ -34,6 +32,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.spi.InvalidXMLNameException;
@@ -41,15 +40,15 @@ import org.tquadrat.foundation.xml.builder.spi.XMLElementFactoryBase;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the interface
+ *  <p>{@summary Some tests for the interface
  *  {@link org.tquadrat.foundation.xml.builder.XMLElementFactory}
  *  and the class
- *  {@link XMLElementFactoryBase}
+ *  {@link XMLElementFactoryBase}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestXMLElementFactory.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestXMLElementFactory.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestXMLElementFactory.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestXMLElementFactory.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.TestXMLElementFactory" )
 public class TestXMLElementFactory extends XMLTestBase
 {
@@ -57,9 +56,9 @@ public class TestXMLElementFactory extends XMLTestBase
     ====** Inner Classes **====================================================
         \*---------------*/
     /**
-     *  A basic implementation of
+     *  <p>{@summary A basic implementation of
      *  {@link XMLElementFactory}
-     *  for testing purposes; it uses only the default capabilities.
+     *  for testing purposes; it uses only the default capabilities.}</p>
      */
     @SuppressWarnings( "PublicInnerClass" )
     public static final class SimpleXMLElementFactory extends XMLElementFactoryBase
@@ -68,14 +67,14 @@ public class TestXMLElementFactory extends XMLTestBase
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new {@code SimpleXMLElementFactory} instance that does
-         *  not use a namespace.
+         *  <p>{@summary Creates a new {@class} instance that does not use a
+         *  namespace.}</p>
          */
         public SimpleXMLElementFactory() { super(); }
 
         /**
-         *  Creates a new {@code SimpleXMLElementFactory} instance that uses
-         *  the given namespace.
+         *  <p>{@summary Creates a new {@class} instance that uses the given
+         *  namespace.}</p>
          *
          *  @param  namespace   The namespace that is used by this XML element
          *      factory.
@@ -89,8 +88,8 @@ public class TestXMLElementFactory extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Creates an instance of
-     *  {@link SimpleXMLElementFactory}.
+     *  <p>{@summary Creates an instance of
+     *  {@link SimpleXMLElementFactory}.}</p>
      *
      *  @return The XML element factory.
      */
@@ -98,9 +97,9 @@ public class TestXMLElementFactory extends XMLTestBase
     private final XMLElementFactory createXMLElementFactory() { return new SimpleXMLElementFactory(); }
 
     /**
-     *  Creates an instance of
+     *  <p>{@summary Creates an instance of
      *  {@link SimpleXMLElementFactory}
-     *  that uses the given namespace.
+     *  that uses the given namespace.}</p>
      *
      *  @param  namespace   The namespace to use.
      *  @return The XML element factory.
@@ -109,8 +108,8 @@ public class TestXMLElementFactory extends XMLTestBase
     private final XMLElementFactory createXMLElementFactory( final Namespace namespace ) { return new SimpleXMLElementFactory( namespace ); }
 
     /**
-     *  Tests for
-     *  {@link XMLElementFactory#composeElementName(String)}.
+     *  <p>{@summary Tests for
+     *  {@link XMLElementFactory#composeElementName(String)}.}</p>
      *
      *  @param  elementName The name of the new element.
      */
@@ -124,8 +123,6 @@ public class TestXMLElementFactory extends XMLTestBase
     {
         skipThreadTest();
 
-        XMLElementFactory candidate;
-        Namespace namespace;
         final var prefix = "prefix";
         final var uri = URI.create( "tquadrat.org/foundation" );
 
@@ -133,70 +130,65 @@ public class TestXMLElementFactory extends XMLTestBase
         final var posLast = elementName.lastIndexOf( ":" );
         final var validWithoutPrefix = pos > 0 && pos == posLast && !elementName.endsWith( ":" );
 
-        final Class<? extends Throwable> expectedException = InvalidXMLNameException.class;
-
-        candidate = createXMLElementFactory();
+        final var candidate1 = createXMLElementFactory();
         if( !validWithoutPrefix )
         {
-            try
+            if( elementName.isBlank() )
             {
-                candidate.composeElementName( elementName );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+                assertThrows( BlankArgumentException.class, () -> candidate1.composeElementName( elementName ) );
             }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
+            else
             {
-                final var isExpectedException = expectedException.isInstance( t );
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+                assertThrows( InvalidXMLNameException.class, () -> candidate1.composeElementName( elementName ) );
             }
         }
 
-        namespace = new Namespace( uri );
-        candidate = createXMLElementFactory( namespace );
+        var namespace = new Namespace( uri );
+        final var candidate2 = createXMLElementFactory( namespace );
         if( !validWithoutPrefix )
         {
-            try
+            if( elementName.isBlank() )
             {
-                candidate.composeElementName( elementName );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+                assertThrows( BlankArgumentException.class, () -> candidate2.composeElementName( elementName ) );
             }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
+            else
             {
-                final var isExpectedException = expectedException.isInstance( t );
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+                assertThrows( InvalidXMLNameException.class, () -> candidate2.composeElementName( elementName ) );
             }
         }
 
         namespace = new Namespace( prefix, uri );
-        candidate = createXMLElementFactory( namespace );
-        try
+        final var candidate3 = createXMLElementFactory( namespace );
+        if( elementName.isBlank() )
         {
-            candidate.composeElementName( elementName );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+            assertThrows( BlankArgumentException.class, () -> candidate3.composeElementName( elementName ) );
         }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
+        else
         {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+            assertThrows( InvalidXMLNameException.class, () -> candidate3.composeElementName( elementName ) );
         }
     }   //  testComposeElementNameWithInvalidArgument()
 
     /**
-     *  Tests for
-     *  {@link XMLElementFactoryBase#XMLElementFactoryBase(Namespace)}.
+     *  <p>{@summary Tests for
+     *  {@link XMLElementFactoryBase#XMLElementFactoryBase(Namespace)}.}</p>
      */
-    @SuppressWarnings( "JUnitTestMethodWithNoAssertions" )
     @Test
     final void testConstructor()
     {
         skipThreadTest();
+
+        assertDoesNotThrow( () -> new SimpleXMLElementFactory() );
+
+        final var prefix = "prefix";
+        final var uri = URI.create( "tquadrat.org/foundation" );
+        final var namespace = new Namespace( prefix, uri );
+        assertDoesNotThrow( () -> new SimpleXMLElementFactory( namespace ) );
     }   //  testConstructor()
 
     /**
-     *  Tests for
-     *  {@link XMLElementFactoryBase#XMLElementFactoryBase(Namespace)}.
+     *  <p>{@summary Tests for
+     *  {@link XMLElementFactoryBase#XMLElementFactoryBase(Namespace)}.}</p>
      */
     @Test
     final void testConstructorWithNullArgument()
@@ -205,30 +197,18 @@ public class TestXMLElementFactory extends XMLTestBase
 
         @SuppressWarnings( "unused" ) final XMLElementFactoryBase candidate;
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate = new SimpleXMLElementFactory( null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new SimpleXMLElementFactory( null ) );
     }   //  testConstructorWithNullArgument()
 
     /**
-     *  Tests for
+     *  <p>{@summary Tests for
      *  {@link XMLElementFactory#createXMLElement(String)},
      *  {@link XMLElementFactory#createXMLElement(String, CharSequence)},
      *  {@link XMLElementFactory#createXMLElement(String, XMLElement)},
      *  {@link XMLElementFactory#createXMLElement(String, XMLElement, CharSequence)}.
      *  {@link XMLElementFactory#createXMLElement(String, XMLDocument)},
      *  and
-     *  {@link XMLElementFactory#createXMLElement(String, XMLDocument, CharSequence)}.
+     *  {@link XMLElementFactory#createXMLElement(String, XMLDocument, CharSequence)}.}</p>
      */
     @SuppressWarnings( "OverlyLongMethod" )
     @Test
@@ -287,7 +267,6 @@ public class TestXMLElementFactory extends XMLTestBase
         actual = element.toString();
         assertEquals( expected, actual );
 
-
         element = candidate.createXMLElement( "element", "text" );
         expected = "\n<element>text</element>";
         assertNotNull( element );
@@ -345,7 +324,6 @@ public class TestXMLElementFactory extends XMLTestBase
         assertNotNull( element );
         actual = element.toString();
         assertEquals( expected, actual );
-
 
         element = candidate.createXMLElement( "element", "text" );
         expected = "\n<element>text</element>";
@@ -406,7 +384,6 @@ public class TestXMLElementFactory extends XMLTestBase
         actual = element.toString();
         assertEquals( expected, actual );
 
-
         element = candidate.createXMLElement( "element", "text" );
         expected = "\n<prefix:element>text</prefix:element>";
         assertNotNull( element );
@@ -427,16 +404,46 @@ public class TestXMLElementFactory extends XMLTestBase
     }   //  testCreateXMLElement()
 
     /**
-     *  Tests for
+     *  <p>{@summary Tests for
      *  {@link XMLElementFactory#createXMLElement(String)},
-     *  {@link XMLElementFactory#createXMLElement(String, CharSequence)},
-     *  {@link XMLElementFactory#createXMLElement(String, XMLElement)},
-     *  {@link XMLElementFactory#createXMLElement(String, XMLElement, CharSequence)}.
-     *  {@link XMLElementFactory#createXMLElement(String, XMLDocument)},
+     *  {@link XMLElementFactory#createXMLElement(String,CharSequence)},
+     *  {@link XMLElementFactory#createXMLElement(String,XMLElement)},
+     *  {@link XMLElementFactory#createXMLElement(String,XMLElement,CharSequence)}.
+     *  {@link XMLElementFactory#createXMLElement(String,XMLDocument)},
      *  and
-     *  {@link XMLElementFactory#createXMLElement(String, XMLDocument, CharSequence)}.
+     *  {@link XMLElementFactory#createXMLElement(String,XMLDocument,CharSequence)}.}</p>
      */
-    @SuppressWarnings( "OverlyComplexMethod" )
+    @Test
+    final void testCreateXMLElementWithBlankArgument()
+    {
+        skipThreadTest();
+
+        final var prefix = "prefix";
+        final var uri = URI.create( "tquadrat.org/foundation" );
+        final var namespace = new Namespace( prefix, uri );
+        final var candidate = createXMLElementFactory( namespace );
+
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " " ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", EMPTY_STRING ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", "text" ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", createXMLElement( "parent" ) ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", createXMLElement( "parent" ), EMPTY_STRING ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", createXMLElement( "parent" ), "text" ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", createXMLDocument() ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", createXMLDocument(), EMPTY_STRING ) );
+        assertThrows( BlankArgumentException.class, () -> candidate.createXMLElement( " ", createXMLDocument(), "text" ) );
+    }   //  testCreateXMLElementWithBlankArgument()
+
+    /**
+     *  <p>{@summary Tests for
+     *  {@link XMLElementFactory#createXMLElement(String)},
+     *  {@link XMLElementFactory#createXMLElement(String,CharSequence)},
+     *  {@link XMLElementFactory#createXMLElement(String,XMLElement)},
+     *  {@link XMLElementFactory#createXMLElement(String,XMLElement,CharSequence)}.
+     *  {@link XMLElementFactory#createXMLElement(String,XMLDocument)},
+     *  and
+     *  {@link XMLElementFactory#createXMLElement(String,XMLDocument,CharSequence)}.}</p>
+     */
     @Test
     final void testCreateXMLElementWithEmptyArgument()
     {
@@ -447,128 +454,27 @@ public class TestXMLElementFactory extends XMLTestBase
         final var namespace = new Namespace( prefix, uri );
         final var candidate = createXMLElementFactory( namespace );
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, createXMLElement( "parent" ) );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, createXMLElement( "parent" ), EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, createXMLElement( "parent" ), "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, createXMLDocument() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, createXMLDocument(), EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( EMPTY_STRING, createXMLDocument(), "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, "text" ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, createXMLElement( "parent" ) ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, createXMLElement( "parent" ), EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, createXMLElement( "parent" ), "text" ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, createXMLDocument() ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, createXMLDocument(), EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> candidate.createXMLElement( EMPTY_STRING, createXMLDocument(), "text" ) );
     }   //  testCreateXMLElementWithEmptyArgument()
 
     /**
      *  Tests for
      *  {@link XMLElementFactory#createXMLElement(String)},
-     *  {@link XMLElementFactory#createXMLElement(String, CharSequence)},
-     *  {@link XMLElementFactory#createXMLElement(String, XMLElement)},
-     *  {@link XMLElementFactory#createXMLElement(String, XMLElement, CharSequence)}.
-     *  {@link XMLElementFactory#createXMLElement(String, XMLDocument)},
+     *  {@link XMLElementFactory#createXMLElement(String,CharSequence)},
+     *  {@link XMLElementFactory#createXMLElement(String,XMLElement)},
+     *  {@link XMLElementFactory#createXMLElement(String,XMLElement, CharSequence)}.
+     *  {@link XMLElementFactory#createXMLElement(String,XMLDocument)},
      *  and
-     *  {@link XMLElementFactory#createXMLElement(String, XMLDocument, CharSequence)}.
+     *  {@link XMLElementFactory#createXMLElement(String,XMLDocument,CharSequence)}.
      */
-    @SuppressWarnings( {"OverlyLongMethod", "OverlyComplexMethod"} )
     @Test
     final void testCreateXMLElementWithNullArgument()
     {
@@ -579,222 +485,24 @@ public class TestXMLElementFactory extends XMLTestBase
         final var namespace = new Namespace( prefix, uri );
         final var candidate = createXMLElementFactory( namespace );
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate.createXMLElement( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (CharSequence) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (XMLElement) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (XMLDocument) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, createXMLElement( "parent" ) );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, createXMLDocument() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, createXMLElement( "parent" ), EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, createXMLElement( "parent" ), "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, createXMLDocument(), EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( null, createXMLDocument(), "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (XMLElement) null, EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (XMLElement) null, "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (XMLDocument) null, EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", (XMLDocument) null, "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", createXMLElement( "parent" ), null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.createXMLElement( "element", createXMLDocument(), null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, EMPTY_STRING ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, "text" ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (CharSequence) null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (XMLElement) null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (XMLDocument) null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, createXMLElement( "parent" ) ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, createXMLDocument() ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, createXMLElement( "parent" ), EMPTY_STRING ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, createXMLElement( "parent" ), "text" ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, createXMLDocument(), EMPTY_STRING ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( null, createXMLDocument(), "text" ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (XMLElement) null, EMPTY_STRING ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (XMLElement) null, "text" ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (XMLDocument) null, EMPTY_STRING ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", (XMLDocument) null, "text" ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", createXMLElement( "parent" ), null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.createXMLElement( "element", createXMLDocument(), null ) );
     }   //  testCreateXMLElementWithNullArgument()
 }
 //  class TestXMLElementFactory

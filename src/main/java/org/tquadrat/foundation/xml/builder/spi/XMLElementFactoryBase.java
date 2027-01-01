@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -28,33 +28,25 @@ import org.tquadrat.foundation.xml.builder.Namespace;
 import org.tquadrat.foundation.xml.builder.XMLElementFactory;
 
 /**
- *  The default implementation of the interface
- *  {@link XMLElementFactory}.
+ *  <p>{@summary The default implementation of the interface
+ *  {@link XMLElementFactory}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: XMLElementFactoryBase.java 1030 2022-04-06 13:42:02Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: XMLElementFactoryBase.java 1370 2026-12-31 22:09:27Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "AbstractClassWithoutAbstractMethods" )
-@ClassVersion( sourceVersion = "$Id: XMLElementFactoryBase.java 1030 2022-04-06 13:42:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: XMLElementFactoryBase.java 1370 2026-12-31 22:09:27Z tquadrat $" )
 @API( status = MAINTAINED, since = "0.0.5" )
 public abstract non-sealed class XMLElementFactoryBase implements XMLElementFactory
 {
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-    /**
-     *  An empty array of {@code XMLElementFactoryImpl} objects.
-     */
-    public static final XMLElementFactoryBase[] EMPTY_XMLElementFactoryBase_ARRAY = new XMLElementFactoryBase[0];
-
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The namespace that is used by this element factory.
+     *  <p>{@summary The namespace that is used by this element factory.}</p>
      */
     @SuppressWarnings( "OptionalUsedAsFieldOrParameterType" )
     private final Optional<Namespace> m_Namespace;
@@ -63,19 +55,18 @@ public abstract non-sealed class XMLElementFactoryBase implements XMLElementFact
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code XMLElementFactoryImpl} instance that does not use
-     *  a namespace.
+     *  <p>{@summary Creates a new {@class} instance that does not use a
+     *  namespace.}</p>
      */
     protected XMLElementFactoryBase() { m_Namespace = Optional.empty(); }
 
     /**
-     *  Creates a new {@code XMLElementFactoryImpl} instance that uses the
-     *  given namespace.
+     *  <p>{@summary Creates a new {@class} instance that uses the given
+     *  namespace.}</p>
      *
      *  @param  namespace   The namespace that is used by this XML element
      *      factory.
      */
-    @SuppressWarnings( "UseOfConcreteClass" )
     protected XMLElementFactoryBase( final Namespace namespace )
     {
         m_Namespace = Optional.of( requireNonNullArgument( namespace, "namespace" ) );

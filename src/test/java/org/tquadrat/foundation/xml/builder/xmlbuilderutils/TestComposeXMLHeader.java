@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,11 +17,9 @@
 
 package org.tquadrat.foundation.xml.builder.xmlbuilderutils;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.UTF8;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.composeXMLHeader;
 
@@ -33,13 +31,13 @@ import org.tquadrat.foundation.xml.builder.XMLBuilderUtils;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the class
- *  {@link XMLBuilderUtils}
+ *  <p>{@summary Some tests for the class
+ *  {@link XMLBuilderUtils}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestComposeXMLHeader.java 1101 2024-02-18 00:18:48Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestComposeXMLHeader.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestComposeXMLHeader.java 1101 2024-02-18 00:18:48Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestComposeXMLHeader.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.xmlbuilderutils.TestComposeXMLHeader" )
 public class TestComposeXMLHeader extends XMLTestBase
 {
@@ -47,8 +45,8 @@ public class TestComposeXMLHeader extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for
-     *  {@link XMLBuilderUtils#composeXMLHeader(java.nio.charset.Charset,boolean)}
+     *  <p>{@summary Tests for
+     *  {@link XMLBuilderUtils#composeXMLHeader(java.nio.charset.Charset, boolean)}.}</p>
      */
     @Test
     final void testComposeXMLHeader()
@@ -67,38 +65,16 @@ public class TestComposeXMLHeader extends XMLTestBase
     }   //  testComposeXMLHeader()
 
     /**
-     *  Tests for
-     *  {@link XMLBuilderUtils#composeXMLHeader(java.nio.charset.Charset,boolean)}
+     *  <p>{@summary Tests for
+     *  {@link XMLBuilderUtils#composeXMLHeader(java.nio.charset.Charset,boolean)}.}</p>
      */
     @Test
     final void testComposeXMLHeaderWithNullArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            composeXMLHeader( null, true );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            composeXMLHeader( null, false );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> composeXMLHeader( null, true ) );
+        assertThrows( NullArgumentException.class, () -> composeXMLHeader( null, false ) );
     }   //  testComposeXMLHeaderWithNullArgument()
 }
 //  class TestComposeXMLHeader

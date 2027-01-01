@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
  *
  *  @author Lokesh Gupta
  *  @modified   Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestReadXMLStaxIteratorExample.java 1030 2022-04-06 13:42:02Z tquadrat $
+ *  @version $Id: TestReadXMLStaxIteratorExample.java 1369 2026-12-31 17:19:49Z tquadrat $
  */
 public class TestReadXMLStaxIteratorExample
 {
@@ -38,7 +38,7 @@ public class TestReadXMLStaxIteratorExample
      *  Retrieves the input file.
      *
      *  @return The input file.
-     *  @throws IOException Cannot canonicalize the file name.
+     *  @throws IOException Cannot canonicalise the file name.
      */
     public static final File getFile() throws IOException
     {

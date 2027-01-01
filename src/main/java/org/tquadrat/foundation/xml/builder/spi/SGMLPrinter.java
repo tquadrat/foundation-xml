@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,34 +17,35 @@
 
 package org.tquadrat.foundation.xml.builder.spi;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.annotation.UtilityClass;
-import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;
-import org.tquadrat.foundation.xml.builder.Namespace;
-
-import java.util.Collection;
-import java.util.Map;
-
 import static java.lang.Math.max;
 import static java.lang.String.format;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.nonNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
+
+import java.util.Collection;
+import java.util.Map;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.annotation.UtilityClass;
+import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledError;
+import org.tquadrat.foundation.xml.builder.Namespace;
 
 /**
- *  Helper method for the conversion of SGML elements into a String.
+ *  <p>{@summary Helper methods for the conversion of SGML elements into a
+ *  String.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: SGMLPrinter.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: SGMLPrinter.java 1372 2027-01-01 11:07:29Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: SGMLPrinter.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SGMLPrinter.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @API( status = MAINTAINED, since = "0.0.5" )
 public final class SGMLPrinter
 {
@@ -52,7 +53,7 @@ public final class SGMLPrinter
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The tabulator size for pretty printing: {@value}
+     *  <p>{@summary The tabulator size for pretty printing: {@value}}</p>
      */
     public static final int TAB_SIZE = 4;
 
@@ -60,7 +61,7 @@ public final class SGMLPrinter
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance of this class allowed.
+     *  <p>{@summary {@noInstance}}</p>
      */
     private SGMLPrinter() { throw new PrivateConstructorForStaticClassCalledError( SGMLPrinter.class ); }
 
@@ -68,8 +69,8 @@ public final class SGMLPrinter
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the attributes and their values, together with the namespaces,
-     *  as a single formatted string.
+     *  <p>{@summary Returns the attributes and their values, together with the
+     *  namespaces, as a single formatted string.}</p>
      *
      *  @param  indentationLevel    The indentation level.
      *  @param  prettyPrint The pretty print flag.
@@ -81,7 +82,7 @@ public final class SGMLPrinter
     @API( status = MAINTAINED, since = "0.0.5" )
     public static final String composeAttributesString( final int indentationLevel, final boolean prettyPrint, final String elementName, final Map<String,String> attributes, final Collection<Namespace> namespaces )
     {
-        requireNotEmptyArgument( elementName, "elementName" );
+        requireNotBlankArgument( elementName, "elementName" );
         requireNonNullArgument( attributes, "attributes" );
         requireNonNullArgument( namespaces, "namespaces" );
 
@@ -121,7 +122,7 @@ public final class SGMLPrinter
     }   //  composeAttributesString()
 
     /**
-     *  Returns the children as a single formatted string.
+     *  <p>{@summary Returns the children as a single formatted string.}</p>
      *
      *  @param  indentationLevel    The indentation level.
      *  @param  prettyPrint The pretty print flag.
@@ -179,7 +180,8 @@ public final class SGMLPrinter
     }   //  composeChildrenString()
 
     /**
-     *  Returns the given document as a single formatted string.
+     *  <p>{@summary Returns the given document as a single formatted
+     *  string.}</p>
      *
      *  @param  prettyPrint The pretty print flag.
      *  @param  document    The document.
@@ -225,7 +227,7 @@ public final class SGMLPrinter
     @API( status = MAINTAINED, since = "0.0.5" )
     public static final String composeElementString( final int indentationLevel, final boolean prettyPrint, final Element element, final boolean selfClosing )
     {
-        String retValue = null;
+        String retValue;
 
         //---* Calculate the indentation *-------------------------------------
         /*
@@ -264,7 +266,7 @@ public final class SGMLPrinter
     }   //  composeElementString()
 
     /**
-     *  Returns the namespaces as a single formatted string.
+     *  <p>{@summary Returns the namespaces as a single formatted string.}</p>
      *
      *  @param  indentationLevel    The indentation level.
      *  @param  prettyPrint The pretty print flag.
@@ -275,7 +277,7 @@ public final class SGMLPrinter
     @API( status = MAINTAINED, since = "0.0.5" )
     public static final String composeNamespaceString( final int indentationLevel, final boolean prettyPrint, final String elementName, final Collection<Namespace> namespaces )
     {
-        requireNotEmptyArgument( elementName, "elementName" );
+        requireNotBlankArgument( elementName, "elementName" );
 
         var retValue = EMPTY_STRING;
         if( !requireNonNullArgument( namespaces, "namespaces" ).isEmpty() )
@@ -325,10 +327,11 @@ public final class SGMLPrinter
     }   //  repeat()
 
     /**
-     *  Returns a String, consisting only of blanks, with the length that is
-     *  determined by the given indentation level, multiplied by the
+     *  <p>{@summary Returns a String, consisting only of blanks, with the
+     *  length that is determined by the given indentation level, multiplied by
+     *  the
      *  {@link #TAB_SIZE}
-     *  (= {@value #TAB_SIZE}).
+     *  (= {@value #TAB_SIZE}).}</p>
      *
      *  @param  indentationLevel    The indentation level; a negative value is
      *      treated as 0.

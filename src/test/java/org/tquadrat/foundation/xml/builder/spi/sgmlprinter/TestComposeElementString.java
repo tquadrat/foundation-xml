@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,10 +17,8 @@
 
 package org.tquadrat.foundation.xml.builder.spi.sgmlprinter;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.createXMLElement;
 import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.composeElementString;
 
@@ -34,13 +32,13 @@ import org.tquadrat.foundation.xml.builder.spi.SGMLPrinter;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the new version of
- *  {@link SGMLPrinter#composeElementString(int, boolean, Element, boolean)}.
+ *  <p>{@summary Tests for the new version of
+ *  {@link SGMLPrinter#composeElementString(int, boolean, Element, boolean)}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestComposeElementString.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestComposeElementString.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestComposeElementString.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestComposeElementString.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.sgmlprinter.TestComposeElementString" )
 public class TestComposeElementString extends XMLTestBase
 {
@@ -48,8 +46,8 @@ public class TestComposeElementString extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeElementString(int, boolean, Element, boolean)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeElementString(int, boolean, Element, boolean)}.}</p>
      */
     @DisplayName( "SGMLPrinter.composeElementString()" )
     @Test
@@ -122,8 +120,8 @@ public class TestComposeElementString extends XMLTestBase
     }   //  testComposeElementString()
 
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeElementString(int, boolean, Element, boolean)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeElementString(int, boolean, Element, boolean)}.}</p>
      */
     @DisplayName( "SGMLPrinter.composeElementString() with null argument" )
     @Test
@@ -131,18 +129,7 @@ public class TestComposeElementString extends XMLTestBase
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            composeElementString( 0, true, null, true );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> composeElementString( 0, true, null, true ) );
     }   //  testComposeElementStringNull()
 }
 //  class TestComposeElementString

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,11 +17,9 @@
 
 package org.tquadrat.foundation.xml.builder.spi.namespacesupport;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 
 import org.junit.jupiter.api.DisplayName;
@@ -32,13 +30,13 @@ import org.tquadrat.foundation.xml.builder.spi.NamespaceSupport;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link NamespaceSupport}.
+ *  <p>{@summary Tests for the class
+ *  {@link NamespaceSupport}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestConstructor.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestConstructor.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestConstructor.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestConstructor.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.namespacesupport.TestConstructor" )
 public class TestConstructor extends XMLTestBase
 {
@@ -46,8 +44,8 @@ public class TestConstructor extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for
-     *  {@link NamespaceSupport#NamespaceSupport(org.tquadrat.foundation.xml.builder.spi.Element)}.
+     *  <p>{@summary Tests for
+     *  {@link NamespaceSupport#NamespaceSupport(org.tquadrat.foundation.xml.builder.spi.Element)}.}</p>
      */
     @Test
     final void testConstructor()
@@ -74,21 +72,7 @@ public class TestConstructor extends XMLTestBase
     {
         skipThreadTest();
 
-        final NamespaceSupport candidate;
-
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate = new NamespaceSupport( null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new NamespaceSupport( null ) );
     }   //  testConstructorWithNullArgument()
 }
 //  class TestConstructor

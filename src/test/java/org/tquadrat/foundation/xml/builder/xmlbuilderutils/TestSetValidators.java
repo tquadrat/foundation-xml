@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -48,13 +48,13 @@ import org.tquadrat.foundation.xml.builder.XMLBuilderUtils.ValidatorChangeListen
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the class
- *  {@link XMLBuilderUtils}
+ *  <p>{@summary Some tests for the class
+ *  {@link XMLBuilderUtils}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestSetValidators.java 1030 2022-04-06 13:42:02Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestSetValidators.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestSetValidators.java 1030 2022-04-06 13:42:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestSetValidators.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.xmlbuilderutils.TestSetValidators" )
 public class TestSetValidators extends XMLTestBase
 {
@@ -62,20 +62,20 @@ public class TestSetValidators extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
    /**
-     *  Tests for
-     *  {@link XMLBuilderUtils#setAttributeNameValidator(Predicate)},
-     *  {@link XMLBuilderUtils#setElementNameValidator(Predicate)},
-     *  {@link XMLBuilderUtils#setNMTokenValidator(Predicate)},
-     *  and
-     *  {@link XMLBuilderUtils#setPrefixValidator(Predicate)}.
-     */
+     *  <p>{@summary Tests for
+    *  {@link XMLBuilderUtils#setAttributeNameValidator(Predicate)},
+    *  {@link XMLBuilderUtils#setElementNameValidator(Predicate)},
+    *  {@link XMLBuilderUtils#setNMTokenValidator(Predicate)},
+    *  and
+    *  {@link XMLBuilderUtils#setPrefixValidator(Predicate)}.}</p>
+    */
     @Test
     final void testSetValidators1()
     {
         skipThreadTest();
 
         final var value = "value"; // Is always valid ... hope so ...
-        final var failAlways = (Predicate<CharSequence>) s -> false;
+        final var failAlways = (Predicate<CharSequence>) _ -> false;
 
         assertTrue( getAttributeNameValidator().test( value ) );
         setAttributeNameValidator( failAlways );
@@ -125,7 +125,7 @@ public class TestSetValidators extends XMLTestBase
         addValidatorChangeListener( listener );
 
         //---* The new validator *---------------------------------------------
-        final var failAlways = (Predicate<CharSequence>) s -> false;
+        final var failAlways = (Predicate<CharSequence>) _ -> false;
 
         final var value = "value"; // Is always valid ... hope so ...
 
@@ -136,7 +136,7 @@ public class TestSetValidators extends XMLTestBase
         assertFalse( getAttributeNameValidator().test( value ) );
         assertFalse( events.isEmpty() );
         assertEquals( 1, events.size() );
-        event = events.get( 0 );
+        event = events.getFirst();
         assertNotNull( event );
         assertEquals( Validator.VALIDATOR_AttributeName, event.getSource() );
         assertSame( Validator.VALIDATOR_AttributeName, event.getValidator() );
@@ -149,7 +149,7 @@ public class TestSetValidators extends XMLTestBase
         assertFalse( getElementNameValidator().test( value ) );
         assertFalse( events.isEmpty() );
         assertEquals( 1, events.size() );
-        event = events.get( 0 );
+        event = events.getFirst();
         assertNotNull( event );
         assertEquals( Validator.VALIDATOR_ElementName, event.getSource() );
         assertSame( Validator.VALIDATOR_ElementName, event.getValidator() );
@@ -162,7 +162,7 @@ public class TestSetValidators extends XMLTestBase
         assertFalse( getNMTokenValidator().test( value ) );
         assertFalse( events.isEmpty() );
         assertEquals( 1, events.size() );
-        event = events.get( 0 );
+        event = events.getFirst();
         assertNotNull( event );
         assertEquals( Validator.VALIDATOR_NMToken, event.getSource() );
         assertSame( Validator.VALIDATOR_NMToken, event.getValidator() );
@@ -175,7 +175,7 @@ public class TestSetValidators extends XMLTestBase
         assertFalse( getAttributeNameValidator().test( value ) );
         assertFalse( events.isEmpty() );
         assertEquals( 1, events.size() );
-        event = events.get( 0 );
+        event = events.getFirst();
         assertNotNull( event );
         assertEquals( Validator.VALIDATOR_Prefix, event.getSource() );
         assertSame( Validator.VALIDATOR_Prefix, event.getValidator() );

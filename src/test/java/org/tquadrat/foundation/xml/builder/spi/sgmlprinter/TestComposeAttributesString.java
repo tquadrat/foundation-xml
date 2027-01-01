@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,13 +17,11 @@
 
 package org.tquadrat.foundation.xml.builder.spi.sgmlprinter;
 
-import static java.lang.String.format;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptyMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.composeAttributesString;
 
@@ -35,6 +33,7 @@ import java.util.TreeMap;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.Namespace;
@@ -42,13 +41,13 @@ import org.tquadrat.foundation.xml.builder.spi.SGMLPrinter;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link SGMLPrinter}.
+ *  <p>{@summary Tests for the class
+ *  {@link SGMLPrinter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestComposeAttributesString.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestComposeAttributesString.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestComposeAttributesString.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestComposeAttributesString.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.sgmlprinter.TestComposeAttributesString" )
 public class TestComposeAttributesString extends XMLTestBase
 {
@@ -56,8 +55,8 @@ public class TestComposeAttributesString extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeAttributesString(int,boolean,String,Map,Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeAttributesString(int, boolean, String, Map, Collection)}.}</p>
      *
      *  @throws Exception   Something failed unexpectedly.
      */
@@ -402,31 +401,32 @@ public class TestComposeAttributesString extends XMLTestBase
 }   //  testComposeAttributesString()
 
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeAttributesString(int,boolean,String, Map, Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeAttributesString(int, boolean, String, Map, Collection)}.}</p>
+     */
+    @Test
+    final void testComposeAttributesStringWithBlankArgument()
+    {
+        skipThreadTest();
+
+        assertThrows( BlankArgumentException.class, () -> composeAttributesString( 0, true, " ", emptyMap(), emptyList() ) );
+    }   //  testComposeAttributesStringWithBlankArgument()
+
+    /**
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeAttributesString(int, boolean, String, Map, Collection)}.}</p>
      */
     @Test
     final void testComposeAttributesStringWithEmptyArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            composeAttributesString( 0, true, EMPTY_STRING, emptyMap(), emptyList() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> composeAttributesString( 0, true, EMPTY_STRING, emptyMap(), emptyList() ) );
     }   //  testComposeAttributesStringWithEmptyArgument()
 
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeAttributesString(int,boolean,String, Map, Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeAttributesString(int, boolean, String, Map, Collection)}.}</p>
      */
     @DisplayName( "SGMLPrinter.composeAttributesString() with null argument" )
     @Test
@@ -434,42 +434,9 @@ public class TestComposeAttributesString extends XMLTestBase
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            composeAttributesString( 0, true, null, emptyMap(), emptyList() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            composeAttributesString( 0, true, "Element", null, emptyList() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            composeAttributesString( 0, true, "Element", emptyMap(), null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> composeAttributesString( 0, true, null, emptyMap(), emptyList() ) );
+        assertThrows( NullArgumentException.class, () -> composeAttributesString( 0, true, "Element", null, emptyList() ) );
+        assertThrows( NullArgumentException.class, () -> composeAttributesString( 0, true, "Element", emptyMap(), null ) );
     }   //  testComposeAttributesStringWithNullArgument()
 }
 //  class TestComposeAttributesString

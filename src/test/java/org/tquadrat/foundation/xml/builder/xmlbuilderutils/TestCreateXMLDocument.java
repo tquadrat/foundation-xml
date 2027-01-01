@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,11 +17,9 @@
 
 package org.tquadrat.foundation.xml.builder.xmlbuilderutils;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.ASCII;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.CommonConstants.UTF8;
@@ -34,6 +32,7 @@ import java.net.URISyntaxException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.XMLBuilderUtils;
@@ -42,13 +41,13 @@ import org.tquadrat.foundation.xml.builder.XMLElement;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the class
- *  {@link XMLBuilderUtils}
+ *  <p>{@summary Some tests for the class
+ *  {@link XMLBuilderUtils}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestCreateXMLDocument.java 1150 2025-09-29 09:14:54Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestCreateXMLDocument.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestCreateXMLDocument.java 1150 2025-09-29 09:14:54Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCreateXMLDocument.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.xmlbuilderutils.TestCreateXMLDocument" )
 public class TestCreateXMLDocument extends XMLTestBase
 {
@@ -56,12 +55,12 @@ public class TestCreateXMLDocument extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for
+     *  <p>{@summary Tests for
      *  {@link XMLBuilderUtils#createXMLDocument(String)},
      *  {@link XMLBuilderUtils#createXMLDocument(XMLElement)},
      *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, URI)},
      *  and
-     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, String, URI)}.
+     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, String, URI)}.}</p>
      *
      *  @throws URISyntaxException  Something went unexpectedly wrong.
      */
@@ -90,12 +89,6 @@ public class TestCreateXMLDocument extends XMLTestBase
         assertEquals( expected, actual );
 
         candidate = createXMLDocument( elementName );
-//        expected = STR."""
-//                   <?xml version='1.0'
-//                         encoding='UTF-8'
-//                         standalone='yes'?>
-//
-//                   <\{elementName}/>""";
         expected = """
                    <?xml version='1.0'
                          encoding='UTF-8'
@@ -112,13 +105,6 @@ public class TestCreateXMLDocument extends XMLTestBase
         assertEquals( expected, actual );
 
         candidate = createXMLDocument( element, ASCII, dtdURI );
-//        expected = STR."""
-//            <?xml version='1.0'
-//                  encoding='\{ASCII.name()}'
-//                  standalone='no'?>
-//
-//            <!DOCTYPE \{elementName} SYSTEM "\{dtdURI}">
-//            <\{elementName}/>""";
         expected = """
             <?xml version='1.0'
                   encoding='%2$s'
@@ -131,13 +117,6 @@ public class TestCreateXMLDocument extends XMLTestBase
         assertEquals( expected, actual );
 
         candidate = createXMLDocument( element, ASCII, dtd, dtdURI );
-//        expected = STR."""
-//            <?xml version='1.0'
-//                  encoding='\{ASCII.name()}'
-//                  standalone='no'?>
-//
-//            <!DOCTYPE \{elementName} PUBLIC "\{dtd}" "\{dtdURI}">
-//            <\{elementName}/>""";
         expected = """
             <?xml version='1.0'
                   encoding='%2$s'
@@ -151,173 +130,67 @@ public class TestCreateXMLDocument extends XMLTestBase
     }   //  testCreateXMLDocument()
 
     /**
-     *  Tests for
+     *  <p>{@summary Tests for
      *  {@link XMLBuilderUtils#createXMLDocument(String)}
      *  and
-     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement,java.nio.charset.Charset,String, URI)}.
-     *
-     *  @throws URISyntaxException  Something went unexpectedly wrong.
+     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, String, URI)}.}</p>
      */
     @Test
-    final void testCreateXMLDocumentWithEmptyArgument() throws URISyntaxException
+    final void testCreateXMLDocumentWithBlankArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            createXMLDocument( EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( BlankArgumentException.class, () -> createXMLDocument( " " ) );
 
         final var element = createXMLElement( "element" );
-        final var dtdURI = new URI( "tquadrat.org/foundation" );
-        try
-        {
-            createXMLDocument( element, UTF8, EMPTY_STRING, dtdURI );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        final var dtdURI = URI.create( "tquadrat.org/foundation" );
+        assertThrows( BlankArgumentException.class, () -> createXMLDocument( element, UTF8, " ", dtdURI ) );
     }   //  testCreateXMLDocumentWithEmptyArgument()
 
     /**
-     *  Tests for
+     *  <p>{@summary Tests for
+     *  {@link XMLBuilderUtils#createXMLDocument(String)}
+     *  and
+     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, String, URI)}.}</p>
+     */
+    @Test
+    final void testCreateXMLDocumentWithEmptyArgument()
+    {
+        skipThreadTest();
+
+        assertThrows( EmptyArgumentException.class, () -> createXMLDocument( EMPTY_STRING ) );
+
+        final var element = createXMLElement( "element" );
+        final var dtdURI = URI.create( "tquadrat.org/foundation" );
+        assertThrows( EmptyArgumentException.class, () -> createXMLDocument( element, UTF8, EMPTY_STRING, dtdURI ) );
+    }   //  testCreateXMLDocumentWithEmptyArgument()
+
+    /**
+     *  <p>{@summary Tests for
      *  {@link XMLBuilderUtils#createXMLDocument(String)},
      *  {@link XMLBuilderUtils#createXMLDocument(XMLElement)},
      *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, URI)},
      *  and
-     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, String, URI)}.
-     *
-     *  @throws URISyntaxException  Something went unexpectedly wrong.
+     *  {@link XMLBuilderUtils#createXMLDocument(XMLElement, java.nio.charset.Charset, String, URI)}.}</p>
      */
     @SuppressWarnings( "OverlyComplexMethod" )
     @Test
-    final void testCreateXMLDocumentWithNullArgument() throws URISyntaxException
+    final void testCreateXMLDocumentWithNullArgument()
     {
         skipThreadTest();
 
         final var element = createXMLElement( "element" );
-        final var dtdURI = new URI( "tquadrat.org/foundation" );
+        final var dtdURI = URI.create( "tquadrat.org/foundation" );
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            createXMLDocument( (String) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( (XMLElement) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( null, UTF8, dtdURI );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( element, null, dtdURI );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( element, UTF8, null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( null, UTF8, "dtd", dtdURI );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( element, null, "dtd", dtdURI );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( element, UTF8, null, dtdURI );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            createXMLDocument( element, UTF8, "dtd", null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( (String) null ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( (XMLElement) null ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( null, UTF8, dtdURI ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( element, null, dtdURI ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( element, UTF8, null ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( null, UTF8, "dtd", dtdURI ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( element, null, "dtd", dtdURI ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( element, UTF8, null, dtdURI ) );
+        assertThrows( NullArgumentException.class, () -> createXMLDocument( element, UTF8, "dtd", null ) );
     }   //  testCreateXMLDocumentWithNullArgument()
 }
 //  class TestCreateXMLDocument

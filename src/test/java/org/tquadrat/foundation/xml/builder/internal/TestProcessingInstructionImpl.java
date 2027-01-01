@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,12 +17,11 @@
 
 package org.tquadrat.foundation.xml.builder.internal;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_CHARSEQUENCE;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 
@@ -31,6 +30,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.ProcessingInstruction;
@@ -38,13 +38,13 @@ import org.tquadrat.foundation.xml.builder.spi.InvalidXMLNameException;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link ProcessingInstructionImpl}
+ *  <p>{@summary Tests for the class
+ *  {@link ProcessingInstructionImpl}}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestProcessingInstructionImpl.java 1101 2024-02-18 00:18:48Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestProcessingInstructionImpl.java 1373 2027-01-01 13:01:07Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestProcessingInstructionImpl.java 1101 2024-02-18 00:18:48Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestProcessingInstructionImpl.java 1373 2027-01-01 13:01:07Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.internal.TestProcessingInstructionImpl" )
 public class TestProcessingInstructionImpl extends XMLTestBase
 {
@@ -52,9 +52,9 @@ public class TestProcessingInstructionImpl extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Calls some methods from
+     *  <p>{@summary Calls some methods from
      *  {@link ProcessingInstructionImpl}
-     *  to reach the coverage ratio.
+     *  to reach the coverage ratio.}</p>
      */
     @Test
     final void cover()
@@ -75,10 +75,10 @@ public class TestProcessingInstructionImpl extends XMLTestBase
     }   //  cover(()
 
     /**
-     *  Tests for the constructors
+     *  <p>{@summary Tests for the constructors
      *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String)}
      *  and
-     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.
+     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.}</p>
      */
     @Test
     final void testConstructor()
@@ -111,52 +111,40 @@ public class TestProcessingInstructionImpl extends XMLTestBase
     }   //  testConstructor()
 
     /**
-     *  Tests for the constructors
+     *  <p>{@summary Tests for the constructors
      *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String)}
      *  and
-     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.
+     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.}</p>
+     */
+    @Test
+    final void testConstructorWithBlankArgument()
+    {
+        skipThreadTest();
+
+        assertThrows( BlankArgumentException.class, () -> new ProcessingInstructionImpl( " " ) );
+        assertThrows( BlankArgumentException.class, () -> new ProcessingInstructionImpl( " ", null ) );
+    }   //  testConstructorWithBlankArgument()
+
+    /**
+     *  <p>{@summary Tests for the constructors
+     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String)}
+     *  and
+     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.}</p>
      */
     @Test
     final void testConstructorWithEmptyArgument()
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        ProcessingInstruction candidate = null;
-
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            candidate = new ProcessingInstructionImpl( EMPTY_STRING );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate = new ProcessingInstructionImpl( EMPTY_STRING, null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> new ProcessingInstructionImpl( EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> new ProcessingInstructionImpl( EMPTY_STRING, null ) );
     }   //  testConstructorWithEmptyArgument()
 
     /**
-     *  Tests for the constructors
+     *  <p>{@summary Tests for the constructors
      *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String)}
      *  and
-     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.
+     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.}</p>
      *
      *  @param  elementName The element name for the processing instruction.
      */
@@ -169,133 +157,44 @@ public class TestProcessingInstructionImpl extends XMLTestBase
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        ProcessingInstruction candidate = null;
-
-        final Class<? extends Throwable> expectedException = InvalidXMLNameException.class;
-        try
+        if( elementName.isBlank() )
         {
-            candidate = new ProcessingInstructionImpl( elementName );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
+            assertThrows( BlankArgumentException.class, () -> new ProcessingInstructionImpl( elementName ) );
+            assertThrows( BlankArgumentException.class, () -> new ProcessingInstructionImpl( elementName, null ) );
+            assertThrows( BlankArgumentException.class, () -> new ProcessingInstructionImpl( elementName, EMPTY_STRING ) );
+            assertThrows( BlankArgumentException.class, () -> new ProcessingInstructionImpl( elementName, "data" ) );
         }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
+        else
         {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new ProcessingInstructionImpl( elementName, null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new ProcessingInstructionImpl( elementName, EMPTY_STRING );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate = new ProcessingInstructionImpl( elementName, "data" );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
+            assertThrows( InvalidXMLNameException.class, () -> new ProcessingInstructionImpl( elementName ) );
+            assertThrows( InvalidXMLNameException.class, () -> new ProcessingInstructionImpl( elementName, null ) );
+            assertThrows( InvalidXMLNameException.class, () -> new ProcessingInstructionImpl( elementName, EMPTY_STRING ) );
+            assertThrows( InvalidXMLNameException.class, () -> new ProcessingInstructionImpl( elementName, "data" ) );
         }
     }   //  testConstructorWithInvalidArgument()
 
     /**
-     *  Tests for the constructors
+     *  <p>{@summary Tests for the constructors
      *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String)}
      *  and
-     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.
+     *  {@link ProcessingInstructionImpl#ProcessingInstructionImpl(String, CharSequence)}.}</p>
      */
     @Test
     final void testConstructorWithNullArgument()
     {
         skipThreadTest();
 
-        @SuppressWarnings( "unused" )
-        ProcessingInstruction candidate = null;
-
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate = new ProcessingInstructionImpl( null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate = new ProcessingInstructionImpl( null, null );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate = new ProcessingInstructionImpl( null, EMPTY_STRING );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate = new ProcessingInstructionImpl( null, "data" );
-            assertNotNull( candidate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new ProcessingInstructionImpl( null ) );
+        assertThrows( NullArgumentException.class, () -> new ProcessingInstructionImpl( null, null ) );
+        assertThrows( NullArgumentException.class, () -> new ProcessingInstructionImpl( null, EMPTY_STRING ) );
+        assertThrows( NullArgumentException.class, () -> new ProcessingInstructionImpl( null, "data" ) );
     }   //  testConstructorWithNullArgument()
 
     /**
-     *  Tests for the methods
+     *  <p>{@summary Tests for the methods
      *  {@link ProcessingInstructionImpl#toString(int, boolean)}
      *  and
-     *  {@link ProcessingInstructionImpl#toString()}.
+     *  {@link ProcessingInstructionImpl#toString()}.}</p>
      */
     @Test
     final void testToString()

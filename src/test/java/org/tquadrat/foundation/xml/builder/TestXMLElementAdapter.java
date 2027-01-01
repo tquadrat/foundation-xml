@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,10 +17,9 @@
 
 package org.tquadrat.foundation.xml.builder;
 
-import static java.lang.String.format;
 import static java.util.Collections.emptySet;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.xml.builder.XMLElement.NO_APPEND;
 
 import java.net.URI;
@@ -34,15 +33,15 @@ import org.tquadrat.foundation.xml.builder.spi.XMLElementAdapter;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Some tests for the methods in the interface
+ *  <p>{@summary Some tests for the methods in the interface
  *  {@link XMLElement}
- *  and the abstract adapter class.
- *  {@link XMLElementAdapter}.
+ *  and the abstract adapter class
+ *  {@link XMLElementAdapter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestXMLElementAdapter.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestXMLElementAdapter.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestXMLElementAdapter.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestXMLElementAdapter.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.TestXMLElement" )
 public class TestXMLElementAdapter extends XMLTestBase
 {
@@ -50,30 +49,30 @@ public class TestXMLElementAdapter extends XMLTestBase
     ====** Inner Classes **====================================================
         \*---------------*/
     /**
-     *  A quite stupid implementation for the interface
+     *  <p>{@summary A quite stupid implementation for the interface
      *  {@link XMLElement}
-     *  only for test purposes.
+     *  only for test purposes.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: TestXMLElementAdapter.java 1076 2023-10-03 18:36:07Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: TestXMLElementAdapter.java 1372 2027-01-01 11:07:29Z tquadrat $
      */
-    @ClassVersion( sourceVersion = "$Id: TestXMLElementAdapter.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: TestXMLElementAdapter.java 1372 2027-01-01 11:07:29Z tquadrat $" )
     private static final class SimpleXMLElement extends XMLElementAdapter
     {
             /*--------------*\
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new {@code SimpleXMLElement} instance with the name
-         *  &quot;{@code element}&quot;.
+         *  <p>{@summary Creates a new {@class} instance with the name
+         *  &quot;{@code element}&quot;.}</p>
          */
         public SimpleXMLElement() { this( "element" ); }
 
         /**
-         *  Creates a new {@code SimpleXMLElement} instance.<br>
-         *  <br>The given element name is validated using the method that is
+         *  <p>{@summary {@constructor}}</p>
+         *  <p>The given element name is validated using the method that is
          *  provided by
-         *  {@link XMLBuilderUtils#getElementNameValidator()}.
+         *  {@link XMLBuilderUtils#getElementNameValidator()}.</p>
          *
          *  @param elementName The element name.
          */
@@ -83,11 +82,11 @@ public class TestXMLElementAdapter extends XMLTestBase
         }   //  SimpleXMLElement()
 
         /**
-         *  Creates a new {@code SimpleXMLElement} instance with the name
-         *  &quot;{@code element}&quot;.<br>
-         *  <br>The given element name is validated using the method that is
+         *  <p>{@summary Creates a new {@code SimpleXMLElement} instance with
+         *  the name &quot;{@code element}&quot;.}</p>
+         *  <p>The given element name is validated using the method that is
          *  provided by
-         *  {@link XMLBuilderUtils#getElementNameValidator()}.
+         *  {@link XMLBuilderUtils#getElementNameValidator()}.</p>
          *
          *  @param  flags   The flags that are used to configure the new
          *      instance.
@@ -102,10 +101,10 @@ public class TestXMLElementAdapter extends XMLTestBase
         }   //  SimpleXMLElement()
 
         /**
-         *  Creates a new {@code SimpleXMLElement} instance.<br>
-         *  <br>The given element name is validated using the method that is
+         *  <p>{@summary {@constructor}}</p>
+         *  <p>The given element name is validated using the method that is
          *  provided by
-         *  {@link XMLBuilderUtils#getElementNameValidator()}.
+         *  {@link XMLBuilderUtils#getElementNameValidator()}.</p>
          *
          *  @param  elementName The element name.
          *  @param  flags   The flags that are used to configure the new
@@ -126,10 +125,11 @@ public class TestXMLElementAdapter extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Test for the method
-     *  {@link XMLElement#setId(String)}.
+     *  <p>{@summary Test for the method
+     *  {@link XMLElement#setId(String)}.}</p>
      *
      */
+    @SuppressWarnings( "NewMethodNamingConvention" )
     @Test
     final void setIdFail()
     {
@@ -137,24 +137,12 @@ public class TestXMLElementAdapter extends XMLTestBase
 
         final XMLElement candidate = new SimpleXMLElement();
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-        try
-        {
-            candidate.setId( "1234" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertTrue( t.getMessage().contains( "1234" ) );
-        }
+        assertThrows( IllegalArgumentException.class, () -> candidate.setId( "1234" ) );
     }   //  setIdFail()
 
     /**
-     *  Tries to add something to an element that does not allow that something
-     *  is added to it.
+     *  <p>{@summary Tries to add something to an element that does not allow
+     *  that something is added to it.}</p>
      *
      *  @throws Exception   Something unexpected went wrong.
      */
@@ -169,65 +157,23 @@ public class TestXMLElementAdapter extends XMLTestBase
          */
         final XMLElement candidate = new SimpleXMLElement( emptySet() );
 
-        final Class<? extends Throwable> expectedException = IllegalOperationException.class;
-        try
-        {
-            candidate.addCDATA( "CDATA" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.addChild( new SimpleXMLElement() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( IllegalOperationException.class, () -> candidate.addCDATA( "CDATA" ) );
+        assertThrows( IllegalOperationException.class, () -> candidate.addChild( new SimpleXMLElement() ) );
+        assertThrows( IllegalOperationException.class, () -> candidate.addPredefinedMarkup( "<child />" ) );
+        assertThrows( IllegalOperationException.class, () -> candidate.addText( "text" ) );
 
         //---* Comments can be added always *----------------------------------
-        candidate.addComment( "comment" );
-
-        try
-        {
-            candidate.addPredefinedMarkup( "<child />" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.addText( "text" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertDoesNotThrow( () -> candidate.addComment( "comment" ) );
 
         //---* Attributes are always allowed *---------------------------------
-        candidate.setAttribute( "attribute", "value", NO_APPEND );
+        assertDoesNotThrow( () -> candidate.setAttribute( "attribute", "value", NO_APPEND ) );
 
         //---* Namespaces are always allowed *---------------------------------
-        candidate.setNamespace( new Namespace( URI.create( "tquadrat.org/foundation" ) ) );
-        candidate.setNamespace( "prefix", "tquadrat.org/foundation" );
-        candidate.setNamespace( "prefix", URI.create( "tquadrat.org/foundation" ) );
-        candidate.setNamespace( "tquadrat.org/foundation" );
-        candidate.setNamespace( URI.create( "tquadrat.org/foundation" ));
+        assertDoesNotThrow( () -> candidate.setNamespace( new Namespace( URI.create( "tquadrat.org/foundation" ) ) ) );
+        assertDoesNotThrow( () -> candidate.setNamespace( "prefix", "tquadrat.org/foundation" ) );
+        assertDoesNotThrow( () -> candidate.setNamespace( "prefix", URI.create( "tquadrat.org/foundation" ) ) );
+        assertDoesNotThrow( () -> candidate.setNamespace( "tquadrat.org/foundation" ) );
+        assertDoesNotThrow( () -> candidate.setNamespace( URI.create( "tquadrat.org/foundation" ) ) );
     }   //  testAddSomethingFail()
 }
 //  class TestXMLElementAdapter

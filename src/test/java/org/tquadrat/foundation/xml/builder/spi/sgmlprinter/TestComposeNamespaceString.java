@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,12 +17,10 @@
 
 package org.tquadrat.foundation.xml.builder.spi.sgmlprinter;
 
-import static java.lang.String.format;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.composeNamespaceString;
 
@@ -32,6 +30,7 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.Namespace;
@@ -39,13 +38,13 @@ import org.tquadrat.foundation.xml.builder.spi.SGMLPrinter;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link SGMLPrinter}.
+ *  <p>{@summary Tests for the class
+ *  {@link SGMLPrinter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestComposeNamespaceString.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestComposeNamespaceString.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestComposeNamespaceString.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestComposeNamespaceString.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.sgmlprinter.TestComposeNamespaceString" )
 public class TestComposeNamespaceString extends XMLTestBase
 {
@@ -53,8 +52,8 @@ public class TestComposeNamespaceString extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeNamespaceString(int,boolean,String, Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeNamespaceString(int, boolean, String, Collection)}.}</p>
      *
      *  @throws Exception   Something failed unexpectedly.
      */
@@ -170,61 +169,40 @@ public class TestComposeNamespaceString extends XMLTestBase
 }   //  testComposeNamespaceString()
 
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeNamespaceString(int,boolean,String, Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeNamespaceString(int, boolean, String, Collection)}.}</p>
+     */
+    @Test
+    final void testComposeNamespaceStringWithBlankArgument()
+    {
+        skipThreadTest();
+
+        assertThrows( BlankArgumentException.class, () -> composeNamespaceString( 0, true, " ", emptyList() ) );
+    }   //  testComposeNamespaceStringWithBlankArgument()
+
+    /**
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeNamespaceString(int, boolean, String, Collection)}.}</p>
      */
     @Test
     final void testComposeNamespaceStringWithEmptyArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            composeNamespaceString( 0, true, EMPTY_STRING, emptyList() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> composeNamespaceString( 0, true, EMPTY_STRING, emptyList() ) );
     }   //  testComposeNamespaceStringWithEmptyArgument()
 
     /**
-     *  Tests for the method
-     *  {@link SGMLPrinter#composeNamespaceString(int,boolean,String, Collection)}.
+     *  <p>{@summary Tests for the method
+     *  {@link SGMLPrinter#composeNamespaceString(int, boolean, String, Collection)}.}</p>
      */
     @Test
     final void testComposeNamespaceStringWithNullArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            composeNamespaceString( 0, true, null, emptyList() );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            composeNamespaceString( 0, true, "Element", null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> composeNamespaceString( 0, true, null, emptyList() ) );
+        assertThrows( NullArgumentException.class, () -> composeNamespaceString( 0, true, "Element", null ) );
     }   //  testComposeNamespaceStringWithNullArgument()
 }
 //  class TestComposeNamespaceString

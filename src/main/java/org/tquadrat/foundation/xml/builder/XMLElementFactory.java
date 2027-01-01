@@ -19,7 +19,7 @@ package org.tquadrat.foundation.xml.builder;
 
 import static java.lang.String.format;
 import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.xml.builder.XMLBuilderUtils.getElementNameValidator;
 
 import java.util.Optional;
@@ -35,12 +35,12 @@ import org.tquadrat.foundation.xml.builder.spi.XMLElementFactoryBase;
  *  instances with an element name belonging to a specified namespace.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: XMLElementFactory.java 1071 2023-09-30 01:49:32Z tquadrat $
+ *  @version $Id: XMLElementFactory.java 1370 2026-12-31 22:09:27Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: XMLElementFactory.java 1071 2023-09-30 01:49:32Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: XMLElementFactory.java 1370 2026-12-31 22:09:27Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public sealed interface XMLElementFactory
     permits XMLElementFactoryBase
@@ -61,7 +61,7 @@ public sealed interface XMLElementFactory
      */
     public default String composeElementName( final String elementName )
     {
-        requireNotEmptyArgument( elementName, "elementName" );
+        requireNotBlankArgument( elementName, "elementName" );
         final var retValue = getPrefix().map( prefix -> format( "%s:%s", prefix, elementName ) ).orElse( elementName );
         if( !getElementNameValidator().test( retValue ) )
         {

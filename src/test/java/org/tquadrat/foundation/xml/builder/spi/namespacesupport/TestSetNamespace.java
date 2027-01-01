@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2027 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -19,24 +19,26 @@ package org.tquadrat.foundation.xml.builder.spi.namespacesupport;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.net.URI;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.xml.builder.Namespace;
 import org.tquadrat.foundation.xml.builder.spi.NamespaceSupport;
 import org.tquadrat.foundation.xml.helper.XMLTestBase;
 
 /**
- *  Tests for the class
- *  {@link NamespaceSupport}.
+ *  <p>{@summary Tests for the class
+ *  {@link NamespaceSupport}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestSetNamespace.java 1030 2022-04-06 13:42:02Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestSetNamespace.java 1372 2027-01-01 11:07:29Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestSetNamespace.java 1030 2022-04-06 13:42:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestSetNamespace.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.spi.namespacesupport.TestSetNamespace" )
 public class TestSetNamespace extends XMLTestBase
 {
@@ -44,8 +46,8 @@ public class TestSetNamespace extends XMLTestBase
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Test for
-     *  {@link NamespaceSupport#setNamespace(Namespace...)}
+     *  <p>{@summary Test for
+     *  {@link NamespaceSupport#setNamespace(Namespace...)}.}</p>
      */
     @Test
     final void testSetNamespace()
@@ -65,6 +67,8 @@ public class TestSetNamespace extends XMLTestBase
         assertEquals( 2, candidate.getNamespaces().size() );
 
         assertEquals( " xmlns:prefix1=\"tquadrat.org/foundation\" xmlns:prefix2=\"tquadrat.org/tools\"", candidate.toString( 0, false ) );
+
+        assertThrows( NullArgumentException.class, () -> candidate.setNamespace( (Namespace[]) null ) );
     }   //  testSetNamespace()
 }
 //  class TestSetNamespace

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -18,7 +18,6 @@
 package org.tquadrat.foundation.xml.parse;
 
 import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.stream.Collectors.joining;
 import static org.easymock.EasyMock.anyInt;
 import static org.easymock.EasyMock.anyObject;
@@ -27,9 +26,9 @@ import static org.easymock.EasyMock.expectLastCall;
 import static org.easymock.EasyMock.isNull;
 import static org.easymock.EasyMock.same;
 import static org.easymock.EasyMock.verify;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.xml.parse.AbstractXMLReader.NO_ATTRIBUTES;
 
 import java.io.BufferedReader;
@@ -52,12 +51,12 @@ import org.xml.sax.SAXException;
 import org.xml.sax.helpers.AttributesImpl;
 
 /**
- *  Test class for
- *  {@link AbstractXMLReader}.
+ *  <p>{@summary Test class for
+ *  {@link AbstractXMLReader}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  */
-@ClassVersion( sourceVersion = "$Id: TestAbstractXMLReader.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestAbstractXMLReader.java 1369 2026-12-31 17:19:49Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.parse.TestAbstractXMLReader" )
 public class TestAbstractXMLReader extends XMLTestBase
 {
@@ -65,7 +64,8 @@ public class TestAbstractXMLReader extends XMLTestBase
     ====** Inner Classes **====================================================
         \*---------------*/
     /**
-     *  This class implements the sample from the class definition.
+     *  <p>{@summary This class implements the sample from the class
+     *  definition.}</p>
      */
     private static final class PropertiesReader extends AbstractXMLReader
     {
@@ -73,8 +73,8 @@ public class TestAbstractXMLReader extends XMLTestBase
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new PropertiesReader instance for the given content
-         *  handler.
+         *  <p>{@summary Creates a new {@class} instance for the given content
+         *  handler.}</p>
          *
          *  @param  contentHandler The content handler.
          */
@@ -133,7 +133,7 @@ public class TestAbstractXMLReader extends XMLTestBase
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The number of properties: {@value}.
+     *  <p>{@summary The number of properties: {@value}.}</p>
      */
     public static final int NUMBER_OF_PROPERTIES = 15;
 
@@ -141,21 +141,22 @@ public class TestAbstractXMLReader extends XMLTestBase
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The content handler to use.
+     *  <p>{@summary The content handler to use.}</p>
      */
     private ContentHandler m_ContentHandler;
 
     /**
-     *  The properties "Stream".
+     *  <p>{@summary The properties "Stream".}</p>
      */
     @SuppressWarnings( "StaticVariableMayNotBeInitialized" )
     private static String m_Properties;
 
-    	/*---------*\
+        /*---------*\
     ====** Methods **==========================================================
-    	\*---------*/
+        \*---------*/
     /**
-     *  Prepares a single test, the call to one of the test methods.
+     *  <p>{@summary Prepares a single test, the call to one of the test
+     *  methods.}</p>
      *
      *  @throws Exception   Failing the preparation.
      */
@@ -189,7 +190,7 @@ public class TestAbstractXMLReader extends XMLTestBase
     }   //  setUpEach()
 
     /**
-     *  Performs the setup for all tests in the class.
+     *  <p>{@summary Performs the setup for all tests in the class.}</p>
      *
      *  @throws Exception   Something has gone wrong during the setup.
      */
@@ -204,7 +205,7 @@ public class TestAbstractXMLReader extends XMLTestBase
     }   //  setUpAll()
 
     /**
-     *  Cleans up after a single test.
+     *  <p>{@summary Cleans up after a single test.}</p>
      *
      *  @throws Exception   Problem while cleaning up after a test method was
      *      executed.
@@ -217,9 +218,9 @@ public class TestAbstractXMLReader extends XMLTestBase
     }   //  tearDownEach()
 
     /**
-     *  This method mainly performs the test for the class
+     *  <p>{@summary This method mainly performs the test for the class
      *  {@link AbstractXMLReader}
-     *  as far as this is possible for an abstract class.
+     *  as far as this is possible for an abstract class.}</p>
      *
      *  @throws SAXException    Something went wrong unexpectedly.
      */
@@ -233,41 +234,13 @@ public class TestAbstractXMLReader extends XMLTestBase
         final var inputSource = new InputSource( stringReader );
 
         //---* Create the PropertiesReader object *----------------------------
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        PropertiesReader xmlReader;
-        try
-        {
-            xmlReader = new PropertiesReader( null );
-            assertNotNull( xmlReader );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new PropertiesReader( null ) );
 
-        xmlReader = new PropertiesReader( m_ContentHandler );
+        final var xmlReader = assertDoesNotThrow( () ->new PropertiesReader( m_ContentHandler ) );
         assertNotNull( xmlReader );
 
         //---* Parse *---------------------------------------------------------
-        try
-        {
-            xmlReader.parse( inputSource );
-        }
-        catch( final IOException e )
-        {
-            fail( "IOException was thrown: " + e.getLocalizedMessage() );
-        }
-        catch( final SAXException e )
-        {
-            fail( "SAXException was thrown: " + e.getLocalizedMessage() );
-        }
+        assertDoesNotThrow( () -> xmlReader.parse( inputSource ) );
     }   //  testParse()
 }
 //  class TestAbstractXMLReader

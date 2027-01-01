@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2026 by Thomas Thrien.
+ * Copyright © 2002-2027 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,31 +17,32 @@
 
 package org.tquadrat.foundation.xml.builder.spi;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.xml.builder.Namespace;
+import static java.util.Collections.emptyList;
+import static java.util.Collections.emptyMap;
+import static java.util.Collections.emptySet;
+import static org.apiguardian.api.API.Status.MAINTAINED;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
+import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.composeElementString;
 
 import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
 
-import static java.util.Collections.emptyList;
-import static java.util.Collections.emptyMap;
-import static java.util.Collections.emptySet;
-import static org.apiguardian.api.API.Status.MAINTAINED;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
-import static org.tquadrat.foundation.xml.builder.spi.SGMLPrinter.composeElementString;
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.xml.builder.Namespace;
 
 /**
- *  The definition for an SGML element.
+ *  <p>{@summary The definition for an SGML element.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Element.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Element.java 1372 2027-01-01 11:07:29Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: Element.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@SuppressWarnings( "NewClassNamingConvention" )
+@ClassVersion( sourceVersion = "$Id: Element.java 1372 2027-01-01 11:07:29Z tquadrat $" )
 @API( status = MAINTAINED, since = "0.0.5" )
 public interface Element
 {
@@ -49,7 +50,8 @@ public interface Element
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the value for the attribute with the given name.
+     *  <p>{@summary Returns the value for the attribute with the given
+     *  name.}</p>
      *
      *  @param  name    The attribute name.
      *  @return An instance of
@@ -58,7 +60,7 @@ public interface Element
      */
     public default Optional<String> getAttribute( final String name )
     {
-        requireNotEmptyArgument( name, "name" );
+        requireNotBlankArgument( name, "name" );
         final Optional<String> retValue = Optional.empty();
 
         //---* Done *----------------------------------------------------------
@@ -66,15 +68,17 @@ public interface Element
     }   //  getAttribute()
 
     /**
-     *  Provides read access to the attributes.
+     *  <p>{@summary Provides read access to the attributes; the returned
+     *  collection is not modifiable.}</p>
      *
-     *  @return A reference to the attributes.
+     *  @return A reference to the attributes; if the element does not have any
+     *      attributes, an empty map will be returned.
      */
     public default Map<String,String> getAttributes() { return emptyMap(); }
 
     /**
-     *  Provides access to the children for this element; the returned
-     *  collection is not modifiable.
+     *  <p>{@summary Provides access to the children for this element; the
+     *  returned collection is not modifiable.}</p>
      *
      *  @return A reference to the children of this element; if the element
      *      does not have children, an empty collection will be returned.
@@ -82,15 +86,15 @@ public interface Element
     public default Collection<? extends Element> getChildren() { return emptyList(); }
 
     /**
-     *  Returns the name of the element.
+     *  <p>{@summary Returns the name of the element.}</p>
      *
      *  @return The name of the element.
      */
     public String getElementName();
 
     /**
-     *  Provides access to the namespaces for this element; the returned
-     *  collection is not modifiable.
+     *  <p>{@summary Provides access to the namespaces for this element; the
+     *  returned collection is not modifiable.}</p>
      *
      *  @return A reference to the namespaces of this element; if the element
      *      does not have namespaces assigned, an empty collection will be
@@ -99,7 +103,7 @@ public interface Element
     public default Collection<Namespace> getNamespaces() { return emptySet(); }
 
     /**
-     *  Returns the parent of this element.
+     *  <p>{@summary Returns the parent of this element.}</p>
      *
      *  @return An instance of
      *      {@link Optional}
@@ -108,8 +112,8 @@ public interface Element
     public Optional<Element> getParent();
 
     /**
-     *  Returns {@true} if the element has children, {@false}
-     *  otherwise.
+     *  <p>{@summary Returns {@true} if the element has children, {@false}
+     *  otherwise.}</p>
      *
      *  @return {@true} if the element has children.
      */
@@ -136,7 +140,7 @@ public interface Element
     public default boolean isBlock() { return true; }
 
     /**
-     *  Sets the parent for this element.
+     *  <p>{@summary Sets the parent for this element.}</p>
      *
      *  @param  <E> The implementation of {@code Element}.
      *  @param  parent  The parent.
@@ -144,7 +148,8 @@ public interface Element
     public <E extends Element> void setParent( final E parent );
 
     /**
-     *  Returns a String representation for this element instance.
+     *  <p>{@summary Returns a String representation for this element
+     *  instance.}</p>
      *
      *  @param  indentationLevel    The indentation level.
      *  @param  prettyPrint The pretty print flag.
