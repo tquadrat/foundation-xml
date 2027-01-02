@@ -56,13 +56,13 @@ import org.xml.sax.SAXParseException;
  *  @param  <T> The type of the target data structure.
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: StAXParserBase.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: StAXParserBase.java 1374 2027-01-02 08:42:05Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "AbstractClassWithoutAbstractMethods" )
-@ClassVersion( sourceVersion = "$Id: StAXParserBase.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: StAXParserBase.java 1374 2027-01-02 08:42:05Z tquadrat $" )
 @API( status = EXPERIMENTAL, since = "0.0.5" )
 public abstract class StAXParserBase<T>
 {

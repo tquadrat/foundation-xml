@@ -43,13 +43,13 @@ import org.tquadrat.foundation.xml.builder.spi.InvalidXMLNameException;
  *  <p>{@summary The definition for the XML DocType element.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DocType.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: DocType.java 1374 2027-01-02 08:42:05Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: DocType.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DocType.java 1374 2027-01-02 08:42:05Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.5" )
 public class DocType implements Element
 {

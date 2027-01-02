@@ -37,13 +37,13 @@ import org.tquadrat.foundation.xml.builder.spi.Element;
  *  <p>{@summary This class defines an SGML comment.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Comment.java 1151 2025-10-01 21:32:15Z tquadrat $
+ *  @version $Id: Comment.java 1374 2027-01-02 08:42:05Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Comment.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Comment.java 1374 2027-01-02 08:42:05Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.5" )
 public class Comment implements Element
 {

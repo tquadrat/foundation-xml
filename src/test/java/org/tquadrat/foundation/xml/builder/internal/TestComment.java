@@ -36,9 +36,9 @@ import org.tquadrat.foundation.xml.helper.XMLTestBase;
  *  {@link Comment}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestComment.java 1076 2023-10-03 18:36:07Z tquadrat $
+ *  @version $Id: TestComment.java 1374 2027-01-02 08:42:05Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestComment.java 1076 2023-10-03 18:36:07Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestComment.java 1374 2027-01-02 08:42:05Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.xml.builder.internal.TestComment" )
 public class TestComment extends XMLTestBase
 {
